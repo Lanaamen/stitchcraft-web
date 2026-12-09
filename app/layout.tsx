@@ -27,3 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+
+import { logout } from "./lib/actions";
+
+<form action={logout}>
+  <button type="submit">Log out</button>
+</form>
