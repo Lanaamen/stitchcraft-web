@@ -16,8 +16,9 @@ export default function Home() {
 
       {/* Description. max-w-md = keeps the text from getting too wide */}
       <p className="max-w-md">
-        Save your crochet and knitting patterns, start a project and tick off
-        each row as you go. Your progress is saved, so you never lose your place.
+        A quiet little corner of magic for crocheters and knitters,
+        <br />
+        think of this as your personal grimoire for all your patterns.
       </p>
 
       {/* Buttons side by side */}
