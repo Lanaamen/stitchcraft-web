@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { apiFetch } from "../lib/api";
-import { logout } from "../lib/actions";
 
 type Pattern = { id: number; title: string; craft: string; yarn: string | null };
 // Needs the login cookie, which only exists when someone visits,
@@ -49,12 +48,6 @@ export default function PatternsPage() {
       <Suspense fallback={<p className="mt-4">Loading...</p>}>
         <PatternList />
       </Suspense>
-
-      <form action={logout} className="mt-8">
-        <button type="submit" className="rounded border px-2 py-1">
-          Log out
-        </button>
-      </form>
     </main>
   );
 }

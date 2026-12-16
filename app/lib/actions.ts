@@ -61,7 +61,7 @@ export async function register(
 
   // Log the user in right away
   await saveToken(data.token, data.expiresAt);
-  redirect("/patterns");
+  redirect("/home");
 }
 
 // ---------- LOGIN ----------
@@ -90,7 +90,7 @@ export async function login(
   if (!res.ok) return { errors: getErrors(data) };
 
   await saveToken(data.token, data.expiresAt);
-  redirect("/patterns"); // Has to be outside try/catch, or it gets caught as an error
+  redirect("/home"); // Has to be outside try/catch, or it gets caught as an error
 }
 
 // ---------- LOGOUT ----------
