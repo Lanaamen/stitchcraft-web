@@ -6,13 +6,13 @@ import { apiFetch } from "../../lib/api";
 type PatternRow = { id: number; rowNumber: number; instruction: string };
 
 type PatternDetail = {
-  id: number;
-  title: string;
-  craft: string;
-  yarn: string | null;
-  hookSize: string | null;
-  description: string | null;
-  rows: PatternRow[];
+    id: number;
+    title: string;
+    craft: string;
+    yarn: string | null;
+    hookSize: string | null;
+    description: string | null;
+    rows: PatternRow[];
 };
 
 type Props = { params: Promise<{ id: string }> };
@@ -22,73 +22,100 @@ type Props = { params: Promise<{ id: string }> };
 // The id in the address is only known when someone visits,
 // so this part waits inside <Suspense> just like the list does
 async function PatternDetails({ params }: Props) {
-  const { id } = await params;
+    const { id } = await params;
 
-  const res = await apiFetch(`/api/patterns/${id}`);
+    const res = await apiFetch(`/api/patterns/${id}`);
 
-  // The API says 404 both when the pattern doesn't exist and when it's
-  // someone else's, so nobody can guess their way into other people's patterns
-  if (res.status === 404) notFound();
+    // The API says 404 both when the pattern doesn't exist and when it's
+    // someone else's, so nobody can guess their way into other people's patterns
+    if (res.status === 404) notFound();
 
-  const pattern: PatternDetail = await res.json();
+    const pattern: PatternDetail = await res.json();
 
-  return (
-    <article className="mt-4">
-      <h1 className="text-2xl font-bold">{pattern.title}</h1>
+    return (
+        <article className="mt-4">
+            <h1 className="text-2xl font-bold">{pattern.title}</h1>
 
-      {/* Only show the info that was filled in */}
-      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 text-sm">
-        <dt className="opacity-60">Type</dt>
-        <dd>{pattern.craft}</dd>
+            {/* Only show the info that was filled in */}
+            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 text-sm">
+                <dt className="opacity-60">Type</dt>
+                <dd>{pattern.craft}</dd>
 
-        {pattern.yarn && (
-          <>
-            <dt className="opacity-60">Yarn</dt>
-            <dd>{pattern.yarn}</dd>
-          </>
-        )}
+                {pattern.yarn && (
+                    <>
+                        <dt className="opacity-60">Yarn</dt>
+                        <dd>{pattern.yarn}</dd>
+                    </>
+                )}
 
-        {pattern.hookSize && (
-          <>
-            <dt className="opacity-60">Hook / needles</dt>
-            <dd>{pattern.hookSize}</dd>
-          </>
-        )}
-      </dl>
+                {pattern.hookSize && (
+                    <>
+                        <dt className="opacity-60">Hook / needles</dt>
+                        <dd>{pattern.hookSize}</dd>
+                    </>
+                )}
+            </dl>
 
-      {/* whitespace-pre-line keeps the line breaks from the textarea */}
-      {pattern.description && (
-        <p className="mt-4 whitespace-pre-line">{pattern.description}</p>
-      )}
+            {/* whitespace-pre-line keeps the line breaks from the textarea */}
+            {pattern.description && (
+                <p className="mt-4 whitespace-pre-line">{pattern.description}</p>
+            )}
 
-      <h2 className="mt-6 text-lg font-semibold">
-        Rows ({pattern.rows.length})
-      </h2>
+            <h2 className="mt-6 text-lg font-semibold">
+                Rows ({pattern.rows.length})
+            </h2>
 
-      {/* A real <ol> so screen readers say "1 of 12" – not just numbers in text */}
-      <ol className="mt-2 list-decimal space-y-1 pl-6">
-        {pattern.rows.map((row) => (
-          <li key={row.id}>{row.instruction}</li>
-        ))}
-      </ol>
+            {/* A real <ol> so screen readers say "1 of 12" – not just numbers in text */}
+            <ol className="mt-2 list-decimal space-y-1 pl-6">
+                {pattern.rows.map((row) => (
+                    <li key={row.id}>{row.instruction}</li>
+                ))}
+            </ol>
 
-      {/* TODO: Edit, Delete and Start project come in the next cards */}
-    </article>
-  );
+            {/* ---------- BUTTONS ---------- */}
+            <div className="mt-8 flex flex-wrap gap-3">
+                {/* Button for starting a project */}
+                <button
+                    type="button"
+                    disabled
+                    className="rounded border px-4 py-2 font-semibold disabled:opacity-50"
+                >
+                    Start project
+                </button>
+
+                {/* Button for editing the pattern */}
+                <Link
+                    href={`/patterns/${pattern.id}/edit`}
+                    className="rounded border px-4 py-2"
+                >
+                    Edit
+                </Link>
+
+                {/* Button for deleting the pattern */}
+                <button
+                    type="button"
+                    disabled
+                    className="rounded border px-4 py-2 text-red-700 disabled:opacity-50"
+                >
+                    Delete
+                </button>
+            </div>
+        </article>
+    );
 }
 
 // ---------- PAGE ----------
 
 export default function PatternPage({ params }: Props) {
-  return (
-    <main className="mx-auto max-w-xl p-4">
-      <Link href="/patterns" className="text-sm underline">
-        ← Back to my patterns
-      </Link>
+    return (
+        <main className="mx-auto max-w-xl p-4">
+            <Link href="/patterns" className="text-sm underline">
+                ← Back to my patterns
+            </Link>
 
-      <Suspense fallback={<p className="mt-4">Loading pattern...</p>}>
-        <PatternDetails params={params} />
-      </Suspense>
-    </main>
-  );
+            <Suspense fallback={<p className="mt-4">Loading pattern...</p>}>
+                <PatternDetails params={params} />
+            </Suspense>
+        </main>
+    );
 }

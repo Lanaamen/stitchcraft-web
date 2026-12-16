@@ -103,15 +103,13 @@ export async function logout() {
 
 // ---------- PATTERNS ----------
 
-export async function createPattern(
-  prevState: FormState,
-  formData: FormData
-): Promise<FormState> {
-  // I chose one textarea instead of a field per row, most patterns
+// New and Edit send the same fields, so they share this
+function patternBody(formData: FormData) {
+  // One textarea instead of a field per row – most patterns
   // are copied from a PDF or a blog, so pasting is much faster
   const rowsText = String(formData.get("rows") ?? "");
 
-  const body = {
+  return {
     title: formData.get("title"),
     craft: formData.get("craft"),
     yarn: formData.get("yarn") || null,
@@ -122,13 +120,40 @@ export async function createPattern(
       .map((r) => r.trim())
       .filter((r) => r !== ""), // Blank lines sneak in when you paste
   };
+}
 
-  // No try/catch here on purpose, apiFetch redirects to login
+export async function createPattern(
+  prevState: FormState,
+  formData: FormData
+): Promise<FormState> {
+  // No try/catch on purpose – apiFetch redirects to login
   // if the token has expired, and a catch would swallow that
-  const res = await apiFetch("/api/patterns", { method: "POST", body });
+  const res = await apiFetch("/api/patterns", {
+    method: "POST",
+    body: patternBody(formData),
+  });
   const data = await res.json();
   if (!res.ok) return { errors: getErrors(data) };
 
   revalidatePath("/patterns");
-  redirect(`/patterns/${data.id}`); // Redirect to the new pattern
+  redirect(`/patterns/${data.id}`);
+}
+
+// id comes first because the edit page "binds" it: updatePattern.bind(null, id)
+export async function updatePattern(
+  id: number,
+  prevState: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const res = await apiFetch(`/api/patterns/${id}`, {
+    method: "PUT",
+    body: patternBody(formData),
+  });
+
+  // 204 has no body, so only read JSON when something went wrong
+  if (!res.ok) return { errors: getErrors(await res.json()) };
+
+  revalidatePath("/patterns");
+  revalidatePath(`/patterns/${id}`);
+  redirect(`/patterns/${id}`);
 }
