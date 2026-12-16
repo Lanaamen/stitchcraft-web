@@ -169,3 +169,20 @@ export async function deletePattern(id: number) {
   revalidatePath("/patterns");
   redirect("/patterns");
 }
+
+// ---------- PROJECTS ----------
+
+// The button "binds" the pattern id: startProject.bind(null, pattern.id)
+export async function startProject(patternId: number) {
+  const res = await apiFetch("/api/projects", {
+    method: "POST",
+    body: { patternId },
+  });
+
+  if (!res.ok) {
+    throw new Error("Could not start the project. Try again.");
+  }
+
+  const data = await res.json();
+  redirect(`/projects/${data.id}`); // Straight to the row tracker
+}

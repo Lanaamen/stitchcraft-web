@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { apiFetch } from "../../lib/api";
 import DeletePatternButton from "../../ui/delete-pattern-button";
-import { deletePattern } from "../../lib/actions";
+import { deletePattern, startProject } from "../../lib/actions";
 
 type PatternRow = { id: number; rowNumber: number; instruction: string };
 
@@ -77,13 +77,12 @@ async function PatternDetails({ params }: Props) {
             {/* ---------- BUTTONS ---------- */}
             <div className="mt-8 flex flex-wrap gap-3">
                 {/* Button for starting a project */}
-                <button
-                    type="button"
-                    disabled
-                    className="rounded border px-4 py-2 font-semibold disabled:opacity-50"
-                >
-                    Start project
-                </button>
+                {/* A form, so it works even before JavaScript has loaded */}
+                <form action={startProject.bind(null, pattern.id)}>
+                    <button type="submit" className="rounded border px-4 py-2 font-semibold">
+                        Start project
+                    </button>
+                </form>
 
                 {/* Button for editing the pattern */}
                 <Link
