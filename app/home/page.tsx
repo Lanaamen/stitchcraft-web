@@ -3,6 +3,7 @@ import Link from "next/link";
 import { apiFetch } from "../lib/api";
 import { getUserName } from "../lib/session";
 import type { ProjectSummary } from "../lib/types";
+import Image from "next/image";
 
 // The logged-in home page. It grows with the app.
 
@@ -11,9 +12,18 @@ import type { ProjectSummary } from "../lib/types";
 async function Greeting() {
   const name = await getUserName();
   return (
-    <h1 className="text-3xl font-bold">
-      Welcome back{name ? `, ${name}` : ""}! ✨
-    </h1>
+    <div className="flex items-center gap-4">
+      <Image
+        src="/images/witch-colored.png"
+        alt=""
+        width={120}
+        height={124}
+        loading="eager"
+      />
+      <h1 className="text-3xl font-bold">
+        Welcome back{name ? `, ${name}` : ""}!
+      </h1>
+    </div>
   );
 }
 

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { apiFetch } from "../lib/api";
 import type { ProjectSummary } from "../lib/types";
+import Image from "next/image";
 
 // ---------- ONE CARD ----------
 
@@ -64,10 +65,17 @@ async function ProjectList() {
 export default function ProjectsPage() {
   return (
     <main className="mx-auto w-full max-w-xl p-4">
-      <h1 className="text-2xl font-bold">My projects</h1>
+      <h1 className="text-2xl font-bold">My projects</h1><Image
+        src="/images/yarn-knit-colored.png"
+        alt=""
+        width={80}
+        height={200}
+      />
       <Suspense fallback={<p className="mt-4">Loading...</p>}>
         <ProjectList />
       </Suspense>
+
+
     </main>
   );
 }

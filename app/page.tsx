@@ -1,18 +1,23 @@
 import Link from "next/link";
 import ApiStatus from "./ui/api-status";
+import Image from "next/image";
 
 export default function Home() {
   return (
     // The whole page. min-h-screen = full height, p-8 = space at the edges
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-8 text-center">
-
-      {/* Image placeholder. Replace with <Image> later */}
-      <div className="flex h-48 w-48 items-center justify-center rounded border border-dashed">
-        Image
-      </div>
-
       {/* Heading */}
       <h1 className="text-4xl font-bold">Stitchcraft</h1>
+
+      <h1>
+        <Image
+          src="/images/kettle-colored.png"
+          alt="Coloured cauldron"
+          width={250}
+          height={98}
+          priority
+        />
+      </h1>
 
       {/* Description. max-w-md = keeps the text from getting too wide */}
       <p className="max-w-md">
