@@ -186,3 +186,23 @@ export async function startProject(patternId: number) {
   const data = await res.json();
   redirect(`/projects/${data.id}`); // Straight to the row tracker
 }
+
+// The checkbox "binds" both ids: toggleRow.bind(null, projectId, rowProgressId)
+export async function toggleRow(
+  projectId: number,
+  rowProgressId: number,
+  isDone: boolean
+) {
+  const res = await apiFetch(`/api/projects/${projectId}/rows/${rowProgressId}`, {
+    method: "PATCH",
+    body: { isDone },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Could not save the row (${res.status}). Try again.`);
+  }
+
+  // Fetch the project again so "12 of 40" and the progress bar update
+  revalidatePath(`/projects/${projectId}`);
+}
+
