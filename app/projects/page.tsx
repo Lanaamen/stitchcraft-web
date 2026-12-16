@@ -9,11 +9,17 @@ import Image from "next/image";
 function ProjectCard({ project }: { project: ProjectSummary }) {
   return (
     <li>
-      <Link href={`/projects/${project.id}`} className="block rounded border p-3 hover:bg-purple-50">
-        <p className="font-semibold">{project.patternTitle}</p>
-        <p className="text-sm opacity-60">
-          {project.doneRows} / {project.totalRows} rows
-        </p>
+      <Link
+        href={`/projects/${project.id}`}
+        className="flex items-center gap-4 rounded border p-3 hover:bg-purple-50"
+      >
+        <Image src="/images/yarn-colored.png" alt="" width={48} height={42} />
+        <div>
+          <p className="font-semibold">{project.patternTitle}</p>
+          <p className="text-sm opacity-60">
+            {project.doneRows} / {project.totalRows} rows
+          </p>
+        </div>
       </Link>
     </li>
   );
@@ -65,17 +71,10 @@ async function ProjectList() {
 export default function ProjectsPage() {
   return (
     <main className="mx-auto w-full max-w-xl p-4">
-      <h1 className="text-2xl font-bold">My projects</h1><Image
-        src="/images/yarn-knit-colored.png"
-        alt=""
-        width={80}
-        height={200}
-      />
+      <h1 className="text-2xl font-bold">My projects</h1>
       <Suspense fallback={<p className="mt-4">Loading...</p>}>
         <ProjectList />
       </Suspense>
-
-
     </main>
   );
 }

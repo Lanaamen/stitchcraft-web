@@ -23,12 +23,15 @@ async function PatternList() {
         <li key={p.id}>
           <Link
             href={`/patterns/${p.id}`}
-            className="block rounded border p-3 hover:bg-purple-50"
+            className="flex items-center gap-4 rounded border p-3 hover:bg-purple-50"
           >
-            <p className="font-semibold">{p.title}</p>
-            <p className="text-sm opacity-60">
-              {p.craft}{p.yarn && ` · ${p.yarn}`}
-            </p>
+            <Image src="/images/yarn-colored.png" alt="" width={48} height={42} />
+            <div>
+              <p className="font-semibold">{p.title}</p>
+              <p className="text-sm opacity-60">
+                {p.craft}{p.yarn && ` · ${p.yarn}`}
+              </p>
+            </div>
           </Link>
         </li>
       ))}
@@ -41,12 +44,6 @@ export default function PatternsPage() {
     <main className="mx-auto max-w-xl p-4">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">My patterns</h1>
-        <Image
-          src="/images/grimoire-colored.png"
-          alt=""
-          width={150}
-          height={200}
-        />
         <Link href="/patterns/new" className="rounded border px-4 py-2">
           New pattern
         </Link>
