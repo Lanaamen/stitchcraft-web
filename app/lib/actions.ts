@@ -157,3 +157,15 @@ export async function updatePattern(
   revalidatePath(`/patterns/${id}`);
   redirect(`/patterns/${id}`);
 }
+
+// The button "binds" the id: deletePattern.bind(null, id)
+export async function deletePattern(id: number) {
+  const res = await apiFetch(`/api/patterns/${id}`, { method: "DELETE" });
+
+  if (!res.ok && res.status !== 404) {
+    throw new Error("Could not delete the pattern. Try again.");
+  }
+
+  revalidatePath("/patterns");
+  redirect("/patterns");
+}

@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { apiFetch } from "../../lib/api";
+import DeletePatternButton from "../../ui/delete-pattern-button";
+import { deletePattern } from "../../lib/actions";
 
 type PatternRow = { id: number; rowNumber: number; instruction: string };
 
@@ -92,13 +94,7 @@ async function PatternDetails({ params }: Props) {
                 </Link>
 
                 {/* Button for deleting the pattern */}
-                <button
-                    type="button"
-                    disabled
-                    className="rounded border px-4 py-2 text-red-700 disabled:opacity-50"
-                >
-                    Delete
-                </button>
+                <DeletePatternButton deleteAction={deletePattern.bind(null, pattern.id)} />
             </div>
         </article>
     );
