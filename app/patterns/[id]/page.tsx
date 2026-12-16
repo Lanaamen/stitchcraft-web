@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { apiFetch } from "../../lib/api";
-import DeletePatternButton from "../../ui/delete-pattern-button";
+import ConfirmDeleteButton from "../../ui/confirm-delete-button";
 import { deletePattern, startProject } from "../../lib/actions";
 
 type PatternRow = { id: number; rowNumber: number; instruction: string };
@@ -93,7 +93,11 @@ async function PatternDetails({ params }: Props) {
                 </Link>
 
                 {/* Button for deleting the pattern */}
-                <DeletePatternButton deleteAction={deletePattern.bind(null, pattern.id)} />
+                <ConfirmDeleteButton
+                    deleteAction={deletePattern.bind(null, pattern.id)}
+                    label="Delete pattern"
+                    question="Are you sure you want to delete this pattern?"
+                />
             </div>
         </article>
     );

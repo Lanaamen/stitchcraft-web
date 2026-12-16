@@ -4,11 +4,12 @@ import { useState } from "react";
 
 type Props = {
   deleteAction: () => Promise<void>;
+  label: string;    // The first button, e.g. "Delete project"
+  question: string; // What you're asked before it's gone
 };
 
-// Two step delete: deleting a pattern also deletes every project made from it, so one misclick shouldn't be enough.
-// I didn't use confirm() since it blocks the page and can't be styled.
-export default function DeletePatternButton({ deleteAction }: Props) {
+// Two step delete: so one misclick isn't enough.
+export default function ConfirmDeleteButton({ deleteAction, label, question }: Props) {
   const [confirming, setConfirming] = useState(false);
 
   if (!confirming) {
@@ -16,21 +17,24 @@ export default function DeletePatternButton({ deleteAction }: Props) {
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="rounded border px-4 py-2 text-red-700"
+        className="cursor-pointer rounded border border-red-300 px-4 py-2 text-red-700"
       >
-        Delete
+        {label}
       </button>
     );
   }
 
   return (
     // role="alert" makes screen readers read the question out loud
-    <div role="alert" className="w-full rounded border border-red-300 p-3">
-      <p>Delete this pattern? Projects made from it will be deleted too.</p>
+    <div role="alert" className="w-full rounded border border-red-300 bg-white p-3">
+      <p>{question}</p>
 
       <div className="mt-2 flex gap-3">
         <form action={deleteAction}>
-          <button type="submit" className="rounded border border-red-700 px-4 py-2 text-red-700">
+          <button
+            type="submit"
+            className="cursor-pointer rounded border border-red-700 px-4 py-2 text-red-700"
+          >
             Yes, delete
           </button>
         </form>
@@ -40,7 +44,7 @@ export default function DeletePatternButton({ deleteAction }: Props) {
           type="button"
           autoFocus
           onClick={() => setConfirming(false)}
-          className="rounded border px-4 py-2"
+          className="cursor-pointer rounded border px-4 py-2"
         >
           Cancel
         </button>

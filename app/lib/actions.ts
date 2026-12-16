@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { apiFetch } from "./api";
 
 export type FormState = {
-  errors: string[];
+    errors: string[];
 };
 
 // ---------- HELPERS ----------
@@ -14,195 +14,207 @@ export type FormState = {
 // The token lives in an httpOnly cookie so JavaScript in the browser can't
 // read it. Safer than localStorage.
 async function saveToken(token: string, expiresAt: string) {
-  const cookieStore = await cookies();
-  cookieStore.set("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production", // localhost has no https
-    sameSite: "lax",
-    path: "/",
-    expires: new Date(expiresAt), // Same lifetime as the JWT from the API
-  });
+    const cookieStore = await cookies();
+    cookieStore.set("token", token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production", // localhost has no https
+        sameSite: "lax",
+        path: "/",
+        expires: new Date(expiresAt), // Same lifetime as the JWT from the API
+    });
 }
 
 // The API sends errors in two shapes: Identity gives a list,
 // [ApiController] validation gives an object. This handles both.
 function getErrors(data: { errors?: unknown; error?: string }): string[] {
-  if (data.error) return [data.error];
-  if (Array.isArray(data.errors)) return data.errors;
-  return Object.values(data.errors ?? {}).flat() as string[];
+    if (data.error) return [data.error];
+    if (Array.isArray(data.errors)) return data.errors;
+    return Object.values(data.errors ?? {}).flat() as string[];
 }
 
 // ---------- REGISTER ----------
 
 export async function register(
-  prevState: FormState,
-  formData: FormData
+    prevState: FormState,
+    formData: FormData
 ): Promise<FormState> {
-  const body = {
-    userName: formData.get("userName"),
-    email: formData.get("email"),
-    password: formData.get("password"),
-  };
+    const body = {
+        userName: formData.get("userName"),
+        email: formData.get("email"),
+        password: formData.get("password"),
+    };
 
-  let res: Response;
-  try {
-    res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-  } catch {
-    // Render's free plan sleeps, so the first try can fail
-    return { errors: ["Could not reach the server. Try again."] };
-  }
+    let res: Response;
+    try {
+        res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        });
+    } catch {
+        // Render's free plan sleeps, so the first try can fail
+        return { errors: ["Could not reach the server. Try again."] };
+    }
 
-  const data = await res.json();
-  if (!res.ok) return { errors: getErrors(data) };
+    const data = await res.json();
+    if (!res.ok) return { errors: getErrors(data) };
 
-  // Log the user in right away
-  await saveToken(data.token, data.expiresAt);
-  redirect("/home");
+    // Log the user in right away
+    await saveToken(data.token, data.expiresAt);
+    redirect("/home");
 }
 
 // ---------- LOGIN ----------
 
 export async function login(
-  prevState: FormState,
-  formData: FormData
+    prevState: FormState,
+    formData: FormData
 ): Promise<FormState> {
-  const body = {
-    email: formData.get("email"),
-    password: formData.get("password"),
-  };
+    const body = {
+        email: formData.get("email"),
+        password: formData.get("password"),
+    };
 
-  let res: Response;
-  try {
-    res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-  } catch {
-    return { errors: ["Could not reach the server. Try again."] };
-  }
+    let res: Response;
+    try {
+        res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        });
+    } catch {
+        return { errors: ["Could not reach the server. Try again."] };
+    }
 
-  const data = await res.json();
-  if (!res.ok) return { errors: getErrors(data) };
+    const data = await res.json();
+    if (!res.ok) return { errors: getErrors(data) };
 
-  await saveToken(data.token, data.expiresAt);
-  redirect("/home"); // Has to be outside try/catch, or it gets caught as an error
+    await saveToken(data.token, data.expiresAt);
+    redirect("/home"); // Has to be outside try/catch, or it gets caught as an error
 }
 
 // ---------- LOGOUT ----------
 
 export async function logout() {
-  const cookieStore = await cookies();
-  cookieStore.delete("token");
-  redirect("/login");
+    const cookieStore = await cookies();
+    cookieStore.delete("token");
+    redirect("/login");
 }
 
 // ---------- PATTERNS ----------
 
 // New and Edit send the same fields, so they share this
 function patternBody(formData: FormData) {
-  // One textarea instead of a field per row – most patterns
-  // are copied from a PDF or a blog, so pasting is much faster
-  const rowsText = String(formData.get("rows") ?? "");
+    // One textarea instead of a field per row – most patterns
+    // are copied from a PDF or a blog, so pasting is much faster
+    const rowsText = String(formData.get("rows") ?? "");
 
-  return {
-    title: formData.get("title"),
-    craft: formData.get("craft"),
-    yarn: formData.get("yarn") || null,
-    hookSize: formData.get("hookSize") || null,
-    description: formData.get("description") || null,
-    rows: rowsText
-      .split("\n")
-      .map((r) => r.trim())
-      .filter((r) => r !== ""), // Blank lines sneak in when you paste
-  };
+    return {
+        title: formData.get("title"),
+        craft: formData.get("craft"),
+        yarn: formData.get("yarn") || null,
+        hookSize: formData.get("hookSize") || null,
+        description: formData.get("description") || null,
+        rows: rowsText
+            .split("\n")
+            .map((r) => r.trim())
+            .filter((r) => r !== ""), // Blank lines sneak in when you paste
+    };
 }
 
 export async function createPattern(
-  prevState: FormState,
-  formData: FormData
+    prevState: FormState,
+    formData: FormData
 ): Promise<FormState> {
-  // No try/catch on purpose – apiFetch redirects to login
-  // if the token has expired, and a catch would swallow that
-  const res = await apiFetch("/api/patterns", {
-    method: "POST",
-    body: patternBody(formData),
-  });
-  const data = await res.json();
-  if (!res.ok) return { errors: getErrors(data) };
+    // No try/catch on purpose – apiFetch redirects to login
+    // if the token has expired, and a catch would swallow that
+    const res = await apiFetch("/api/patterns", {
+        method: "POST",
+        body: patternBody(formData),
+    });
+    const data = await res.json();
+    if (!res.ok) return { errors: getErrors(data) };
 
-  revalidatePath("/patterns");
-  redirect(`/patterns/${data.id}`);
+    revalidatePath("/patterns");
+    redirect(`/patterns/${data.id}`);
 }
 
 // id comes first because the edit page "binds" it: updatePattern.bind(null, id)
 export async function updatePattern(
-  id: number,
-  prevState: FormState,
-  formData: FormData
+    id: number,
+    prevState: FormState,
+    formData: FormData
 ): Promise<FormState> {
-  const res = await apiFetch(`/api/patterns/${id}`, {
-    method: "PUT",
-    body: patternBody(formData),
-  });
+    const res = await apiFetch(`/api/patterns/${id}`, {
+        method: "PUT",
+        body: patternBody(formData),
+    });
 
-  // 204 has no body, so only read JSON when something went wrong
-  if (!res.ok) return { errors: getErrors(await res.json()) };
+    // 204 has no body, so only read JSON when something went wrong
+    if (!res.ok) return { errors: getErrors(await res.json()) };
 
-  revalidatePath("/patterns");
-  revalidatePath(`/patterns/${id}`);
-  redirect(`/patterns/${id}`);
+    revalidatePath("/patterns");
+    revalidatePath(`/patterns/${id}`);
+    redirect(`/patterns/${id}`);
 }
 
 // The button "binds" the id: deletePattern.bind(null, id)
 export async function deletePattern(id: number) {
-  const res = await apiFetch(`/api/patterns/${id}`, { method: "DELETE" });
+    const res = await apiFetch(`/api/patterns/${id}`, { method: "DELETE" });
 
-  if (!res.ok && res.status !== 404) {
-    throw new Error("Could not delete the pattern. Try again.");
-  }
+    if (!res.ok && res.status !== 404) {
+        throw new Error("Could not delete the pattern. Try again.");
+    }
 
-  revalidatePath("/patterns");
-  redirect("/patterns");
+    revalidatePath("/patterns");
+    redirect("/patterns");
 }
 
 // ---------- PROJECTS ----------
 
 // The button "binds" the pattern id: startProject.bind(null, pattern.id)
 export async function startProject(patternId: number) {
-  const res = await apiFetch("/api/projects", {
-    method: "POST",
-    body: { patternId },
-  });
+    const res = await apiFetch("/api/projects", {
+        method: "POST",
+        body: { patternId },
+    });
 
-  if (!res.ok) {
-    throw new Error("Could not start the project. Try again.");
-  }
+    if (!res.ok) {
+        throw new Error("Could not start the project. Try again.");
+    }
 
-  const data = await res.json();
-  redirect(`/projects/${data.id}`); // Straight to the row tracker
+    const data = await res.json();
+    redirect(`/projects/${data.id}`); // Straight to the row tracker
 }
 
 // The checkbox "binds" both ids: toggleRow.bind(null, projectId, rowProgressId)
 export async function toggleRow(
-  projectId: number,
-  rowProgressId: number,
-  isDone: boolean
+    projectId: number,
+    rowProgressId: number,
+    isDone: boolean
 ) {
-  const res = await apiFetch(`/api/projects/${projectId}/rows/${rowProgressId}`, {
-    method: "PATCH",
-    body: { isDone },
-  });
+    const res = await apiFetch(`/api/projects/${projectId}/rows/${rowProgressId}`, {
+        method: "PATCH",
+        body: { isDone },
+    });
 
-  if (!res.ok) {
-    throw new Error(`Could not save the row (${res.status}). Try again.`);
-  }
+    if (!res.ok) {
+        throw new Error(`Could not save the row (${res.status}). Try again.`);
+    }
 
-  // Fetch the project again so "12 of 40" and the progress bar update
-  revalidatePath(`/projects/${projectId}`);
+    // Fetch the project again so "12 of 40" and the progress bar update
+    revalidatePath(`/projects/${projectId}`);
 }
 
+// The button "binds" the id: deleteProject.bind(null, id)
+export async function deleteProject(id: number) {
+    const res = await apiFetch(`/api/projects/${id}`, { method: "DELETE" });
+
+    if (!res.ok && res.status !== 404) {
+        throw new Error(`Could not delete the project (${res.status}). Try again.`);
+    }
+
+    revalidatePath("/projects");
+    revalidatePath("/home");
+    redirect("/projects");
+}
