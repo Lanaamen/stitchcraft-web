@@ -1,22 +1,31 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { apiFetch } from "../lib/api";
 import { logout } from "../lib/actions";
 
-type Pattern = { id: number; title: string; craft: string };
-
-// The part that fetches data (reads the cookie, so it goes inside Suspense)
+type Pattern = { id: number; title: string; craft: string; yarn: string | null };
+// Needs the login cookie, which only exists when someone visits,
+// so it waits inside <Suspense> while the rest of the page shows right away
 async function PatternList() {
   const res = await apiFetch("/api/patterns");
   const patterns: Pattern[] = await res.json();
 
   if (patterns.length === 0) {
-    return <p>Your grimoire is empty! Add your first pattern.</p>;
+    return <p className="mt-4">
+      Your grimoire is empty
+      <b>
+        Add your first pattern.</b></p>;
   }
 
   return (
-    <ul>
+    <ul className="mt-4 space-y-2">
       {patterns.map((p) => (
-        <li key={p.id}>{p.title} ({p.craft})</li>
+        <li key={p.id} className="rounded border p-3">
+          <p className="font-semibold">{p.title}</p>
+          <p className="text-sm opacity-60">
+            {p.craft}{p.yarn && ` · ${p.yarn}`}
+          </p>
+        </li>
       ))}
     </ul>
   );
@@ -24,16 +33,21 @@ async function PatternList() {
 
 export default function PatternsPage() {
   return (
-    <main className="p-4">
-      <h1 className="text-2xl font-bold">My patterns</h1>
+    <main className="mx-auto max-w-xl p-4">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">My patterns</h1>
 
-      {/* Shows "Loading..." while the API answers */}
-      <Suspense fallback={<p>Loading...</p>}>
+        <Link href="/patterns/new" className="rounded border px-4 py-2">
+          New pattern
+        </Link>
+      </div>
+
+      <Suspense fallback={<p className="mt-4">Loading...</p>}>
         <PatternList />
       </Suspense>
 
-      <form action={logout}>
-        <button type="submit" className="mt-4 rounded border px-2 py-1">
+      <form action={logout} className="mt-8">
+        <button type="submit" className="rounded border px-2 py-1">
           Log out
         </button>
       </form>
