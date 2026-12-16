@@ -130,5 +130,5 @@ export async function createPattern(
   if (!res.ok) return { errors: getErrors(data) };
 
   revalidatePath("/patterns");
-  redirect("/patterns");
+  redirect(`/patterns/${data.id}`); // Redirect to the new pattern
 }

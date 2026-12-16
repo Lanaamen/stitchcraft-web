@@ -20,11 +20,16 @@ async function PatternList() {
   return (
     <ul className="mt-4 space-y-2">
       {patterns.map((p) => (
-        <li key={p.id} className="rounded border p-3">
-          <p className="font-semibold">{p.title}</p>
-          <p className="text-sm opacity-60">
-            {p.craft}{p.yarn && ` · ${p.yarn}`}
-          </p>
+        <li key={p.id}>
+          <Link
+            href={`/patterns/${p.id}`}
+            className="block rounded border p-3 hover:bg-purple-50"
+          >
+            <p className="font-semibold">{p.title}</p>
+            <p className="text-sm opacity-60">
+              {p.craft}{p.yarn && ` · ${p.yarn}`}
+            </p>
+          </Link>
         </li>
       ))}
     </ul>
