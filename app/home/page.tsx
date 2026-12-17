@@ -9,28 +9,16 @@ import LoadingText from "../ui/loading-text";
 // The logged-in home page. It grows with the app.
 
 // ---------- GREETING ----------
-
 async function Greeting() {
-    const name = await getUserName();
-    return (
-        <div className="flex items-center gap-5">
-            <Image
-                src="/images/witch-colored.png"
-                alt="Smiling witch with a purple hat and brown hair"
-                width={110}
-                height={114}
-                loading="eager"
-            />
-            <div>
-                <h1 className="text-3xl font-bold">
-                    Greetings fellow yarn sorcerer!
-                </h1>
-                <p className="mt-1 text-lg opacity-70">
-                    {name ? `${name}, your` : "Your"} grimoire is eager for your return.
-                </p>
-            </div>
-        </div>
-    );
+  return (
+    <div className="flex items-center gap-5">
+      <Image src="/images/witch-colored.png" alt="" width={110} height={114} loading="eager" />
+      <div>
+        <h1 className="text-3xl font-bold">Greetings fellow yarn sorcerer!</h1>
+        <p className="mt-1 text-lg opacity-70">Get your wand ready and flip through your grimoire...</p>
+      </div>
+    </div>
+  );
 }
 
 // ---------- CONTINUE WHERE YOU LEFT OFF ----------

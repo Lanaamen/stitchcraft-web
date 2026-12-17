@@ -6,6 +6,7 @@ import ConfirmDeleteButton from "../../ui/confirm-delete-button";
 import { toggleRow, deleteProject } from "../../lib/actions";
 import RowCheckbox from "../../ui/row-checkbox";
 import LoadingText from "@/app/ui/loading-text";
+import { getUserName } from "../../lib/session";
 
 type ProjectRow = {
     rowProgressId: number;
@@ -40,6 +41,8 @@ async function RowTracker({ params }: Props) {
     // The first row that isn't ticked is where you are in the pattern
     const nextRow = project.rows.find((r) => !r.isHeading && !r.isDone);
 
+    const name = await getUserName();
+
     return (
         <article className="mt-4">
             <h1 className="text-2xl font-bold">{project.patternTitle}</h1>
@@ -58,9 +61,12 @@ async function RowTracker({ params }: Props) {
             </div>
 
             {project.isFinished && (
-                <p role="status" className="mt-4 rounded border p-3 text-lg font-semibold">
-                    Finished!
-                </p>
+                <div role="status" className="mt-4 rounded border p-4 text-center">
+                    <p className="text-xl font-bold">
+                        All hail {name ?? "you"}, the stitch witch!
+                    </p>
+                    <p className="opacity-70">Yet another project spell cast!</p>
+                </div>
             )}
 
             <ul className="mt-6 space-y-2">
