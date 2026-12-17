@@ -9,6 +9,7 @@ export default async function SiteHeader() {
   const cookieStore = await cookies();
   if (!cookieStore.has("token")) return null;
 
+  // Read here on the server, then handed to the menu
   const name = await getUserName();
 
   return (
@@ -18,22 +19,15 @@ export default async function SiteHeader() {
         <Link href="/home">
           <Image
             src="/images/stitchcraft.png"
-            alt="Handwritten word: Stitchcraft"
-            width={330}
+            alt="Stitchcraft"
+            width={283}
             height={84}
             loading="eager"
           />
         </Link>
 
-        <NavLinks />
+        <NavLinks name={name} />
       </div>
-
-      {/* A thin row under the menu, shows who's logged in */}
-      {name && (
-        <p className="border-t border-purple-200 py-1 text-center text-xs opacity-70">
-          Signed in as <strong>{name}</strong>
-        </p>
-      )}
     </header>
   );
 }
