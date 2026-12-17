@@ -36,11 +36,10 @@ export default function NavLinks() {
             href={link.href}
             // aria-current tells screen readers which page you're on
             aria-current={active ? "page" : undefined}
-            className={`border-b-4 px-4 py-2 ${
-              active
+            className={`border-b-4 px-4 py-2 ${active
                 ? "border-purple-700 font-semibold text-purple-900"
                 : "border-transparent hover:border-purple-200"
-            }`}
+              }`}
           >
             {link.label}
           </Link>

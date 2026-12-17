@@ -6,7 +6,6 @@ import ConfirmDeleteButton from "../../ui/confirm-delete-button";
 import { toggleRow, deleteProject } from "../../lib/actions";
 import RowCheckbox from "../../ui/row-checkbox";
 
-
 type ProjectRow = {
     rowProgressId: number;
     rowNumber: number;
@@ -58,7 +57,7 @@ async function RowTracker({ params }: Props) {
 
             {project.isFinished && (
                 <p role="status" className="mt-4 rounded border p-3 text-lg font-semibold">
-                    Finished! ✨ Every row is done.
+                    Finished!
                 </p>
             )}
 

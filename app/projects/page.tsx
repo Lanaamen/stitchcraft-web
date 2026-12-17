@@ -13,7 +13,7 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
         href={`/projects/${project.id}`}
         className="flex items-center gap-4 rounded border p-3 hover:bg-purple-50"
       >
-        <Image src="/images/yarn-colored.png" alt="" width={48} height={42} />
+        <Image src="/images/yarn-colored.png" alt="A pink yarn ball" width={48} height={42} />
         <div>
           <p className="font-semibold">{project.patternTitle}</p>
           <p className="text-sm opacity-60">

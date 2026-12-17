@@ -16,7 +16,7 @@ export default async function SiteHeader() {
         <Link href="/home">
           <Image
             src="/images/stitchcraft.png"
-            alt="Stitchcraft"
+            alt="Handwritten word 'Stitchcraft'"
             width={330}
             height={84}
             loading="eager"

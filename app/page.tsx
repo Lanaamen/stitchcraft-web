@@ -12,7 +12,7 @@ export default function Home() {
       <h1>
         <Image
           src="/images/kettle-colored.png"
-          alt="Coloured cauldron"
+          alt="Dark purple cauldron with lime green liquid inside, and a wooden spoon stirring it"
           width={250}
           height={98}
           priority

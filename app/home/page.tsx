@@ -15,7 +15,7 @@ async function Greeting() {
         <div className="flex items-center gap-5">
             <Image
                 src="/images/witch-colored.png"
-                alt=""
+                alt="Smiling witch with a purple hat and brown hair"
                 width={110}
                 height={114}
                 loading="eager"
