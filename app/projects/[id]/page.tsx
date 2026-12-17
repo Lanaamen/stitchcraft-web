@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { apiFetch } from "../../lib/api";
-import ConfirmDeleteButton from "../../ui/confirm-delete-button";
-import { toggleRow, deleteProject } from "../../lib/actions";
-import RowCheckbox from "../../ui/row-checkbox";
-import LoadingText from "@/app/ui/loading-text";
+import { deleteProject } from "../../lib/actions";
 import { getUserName } from "../../lib/session";
+import ConfirmDeleteButton from "../../ui/confirm-delete-button";
+import RowList from "../../ui/row-list";
+import LoadingText from "../../ui/loading-text";
 
 type ProjectRow = {
     rowProgressId: number;
@@ -61,34 +62,33 @@ async function RowTracker({ params }: Props) {
             </div>
 
             {project.isFinished && (
-                <div role="status" className="mt-4 rounded border p-4 text-center">
-                    <p className="text-xl font-bold">
-                        All hail {name ?? "you"}, the stitch witch!
-                    </p>
-                    <p className="opacity-70">Yet another project spell cast!</p>
+                <div
+                    role="status"
+                    // Picture on top on phones, side by side from sm and up
+                    className="mt-4 flex flex-col items-center gap-4 rounded border p-4 text-center sm:flex-row sm:text-left"
+                >
+                    <Image
+                        src="/images/hand-hook.png"
+                        alt=""
+                        width={120}
+                        height={124}
+                        className="shrink-0" // Keeps the picture from getting squeezed by the text
+                    />
+                    <div>
+                        <p className="text-xl font-bold">
+                            All hail {name ?? "you"}, the stitch witch!
+                        </p>
+                        <p className="opacity-70">Yet another project spell cast!</p>
+                    </div>
                 </div>
             )}
 
-            <ul className="mt-6 space-y-2">
-                {project.rows.map((row, i) =>
-                    row.isHeading ? (
-                        // A section title, no checkbox, just a subheading
-                        <li key={`heading-${i}`} className="pt-4">
-                            <h2 className="text-lg font-semibold">{row.instruction}</h2>
-                        </li>
-                    ) : (
-                        <li key={row.rowProgressId}>
-                            <RowCheckbox
-                                rowNumber={row.rowNumber}
-                                instruction={row.instruction}
-                                isDone={row.isDone}
-                                isNext={row.rowProgressId === nextRow?.rowProgressId}
-                                toggleAction={toggleRow.bind(null, project.id, row.rowProgressId)}
-                            />
-                        </li>
-                    )
-                )}
-            </ul>
+            {/* Shows the rows not done yet + the last 5 ticked, with a button for the rest */}
+            <RowList
+                projectId={project.id}
+                rows={project.rows}
+                nextRowId={nextRow?.rowProgressId}
+            />
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link href={`/patterns/${project.patternId}`} className="text-sm underline">
