@@ -109,7 +109,7 @@ async function RowTracker({ params }: Props) {
 
 export default function ProjectPage({ params }: Props) {
     return (
-        <main className="mx-auto w-full max-w-xl p-4">
+        <main className="mx-auto w-full max-w-3xl p-4">
             <Suspense fallback={<LoadingText />}>
                 <RowTracker params={params} />
             </Suspense>

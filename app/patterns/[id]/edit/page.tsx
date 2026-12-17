@@ -49,7 +49,7 @@ async function EditForm({ params }: Props) {
 
 export default function EditPatternPage({ params }: Props) {
   return (
-    <main className="mx-auto max-w-xl p-4">
+    <main className="mx-auto w-full max-w-3xl p-4">
       <h1 className="mb-4 text-2xl font-bold">Edit pattern</h1>
       <Suspense fallback={<p>Loading pattern...</p>}>
         <EditForm params={params} />

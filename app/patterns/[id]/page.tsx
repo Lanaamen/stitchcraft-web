@@ -147,7 +147,7 @@ async function PatternDetails({ params }: Props) {
 
 export default function PatternPage({ params }: Props) {
     return (
-        <main className="mx-auto max-w-xl p-4">
+        <main className="mx-auto w-full max-w-3xl p-4">
             <Link href="/patterns" className="text-sm underline">
                 ← Back to my patterns
             </Link>

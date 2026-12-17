@@ -42,7 +42,7 @@ async function PatternList() {
 
 export default function PatternsPage() {
   return (
-    <main className="mx-auto max-w-xl p-4">
+    <main className="mx-auto w-full max-w-3xl p-4">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">My patterns</h1>
         <Link href="/patterns/new" className="rounded border px-4 py-2">

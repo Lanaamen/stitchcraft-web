@@ -71,7 +71,7 @@ async function ProjectList() {
 
 export default function ProjectsPage() {
   return (
-    <main className="mx-auto w-full max-w-xl p-4">
+    <main className="mx-auto w-full max-w-3xl p-4">
       <h1 className="text-2xl font-bold">My projects</h1>
       <Suspense fallback={<LoadingText />}>
         <ProjectList />
