@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { apiFetch } from "../lib/api";
 import Image from "next/image";
+import LoadingText from "../ui/loading-text";
 
 type Pattern = { id: number; title: string; craft: string; yarn: string | null };
 // Needs the login cookie, which only exists when someone visits,
@@ -49,7 +50,7 @@ export default function PatternsPage() {
         </Link>
       </div>
 
-      <Suspense fallback={<p className="mt-4">Loading...</p>}>
+      <Suspense fallback={<LoadingText />}>
         <PatternList />
       </Suspense>
     </main>

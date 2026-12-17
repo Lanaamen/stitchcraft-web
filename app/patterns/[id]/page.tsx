@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { apiFetch } from "../../lib/api";
 import ConfirmDeleteButton from "../../ui/confirm-delete-button";
 import { deletePattern, startProject } from "../../lib/actions";
+import LoadingText from "@/app/ui/loading-text";
 
 type PatternRow = { id: number; rowNumber: number; instruction: string };
 
@@ -112,7 +113,7 @@ export default function PatternPage({ params }: Props) {
                 ← Back to my patterns
             </Link>
 
-            <Suspense fallback={<p className="mt-4">Loading pattern...</p>}>
+            <Suspense fallback={<LoadingText />}>
                 <PatternDetails params={params} />
             </Suspense>
         </main>

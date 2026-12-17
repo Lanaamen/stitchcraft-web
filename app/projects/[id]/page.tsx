@@ -5,6 +5,7 @@ import { apiFetch } from "../../lib/api";
 import ConfirmDeleteButton from "../../ui/confirm-delete-button";
 import { toggleRow, deleteProject } from "../../lib/actions";
 import RowCheckbox from "../../ui/row-checkbox";
+import LoadingText from "@/app/ui/loading-text";
 
 type ProjectRow = {
     rowProgressId: number;
@@ -95,7 +96,7 @@ async function RowTracker({ params }: Props) {
 export default function ProjectPage({ params }: Props) {
     return (
         <main className="mx-auto w-full max-w-xl p-4">
-            <Suspense fallback={<p className="mt-4">Loading project...</p>}>
+            <Suspense fallback={<LoadingText />}>
                 <RowTracker params={params} />
             </Suspense>
         </main>

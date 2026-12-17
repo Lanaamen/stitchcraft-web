@@ -4,6 +4,7 @@ import Image from "next/image";
 import { apiFetch } from "../lib/api";
 import { getUserName } from "../lib/session";
 import type { ProjectSummary } from "../lib/types";
+import LoadingText from "../ui/loading-text";
 
 // The logged-in home page. It grows with the app.
 
@@ -124,7 +125,7 @@ export default function HomePage() {
                     <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide opacity-70">
                         Continue where you left off
                     </h2>
-                    <Suspense fallback={<p className="text-sm opacity-70">Loading...</p>}>
+                    <Suspense fallback={<LoadingText />}>
                         <ContinueProject />
                     </Suspense>
                 </div>
@@ -134,15 +135,14 @@ export default function HomePage() {
                 <Link href="/patterns" className={cardClass}>
                     <Image src="/images/grimoire-colored.png" alt="" width={109} height={90} />
                     <span className="text-lg font-semibold">My patterns</span>
-                    <Suspense fallback={<span className="text-sm opacity-70">Loading...</span>}>
-                        <PatternCount />
+                    <Suspense fallback={<LoadingText />}>
                     </Suspense>
                 </Link>
 
                 <Link href="/projects" className={cardClass}>
                     <Image src="/images/yarn-knit-colored.png" alt="" width={39} height={90} />
                     <span className="text-lg font-semibold">My projects</span>
-                    <Suspense fallback={<span className="text-sm opacity-70">Loading...</span>}>
+                    <Suspense fallback={<LoadingText />}>
                         <ProjectCount />
                     </Suspense>
                 </Link>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { apiFetch } from "../lib/api";
 import type { ProjectSummary } from "../lib/types";
 import Image from "next/image";
+import LoadingText from "../ui/loading-text";
 
 // ---------- ONE CARD ----------
 
@@ -72,7 +73,7 @@ export default function ProjectsPage() {
   return (
     <main className="mx-auto w-full max-w-xl p-4">
       <h1 className="text-2xl font-bold">My projects</h1>
-      <Suspense fallback={<p className="mt-4">Loading...</p>}>
+      <Suspense fallback={<LoadingText />}>
         <ProjectList />
       </Suspense>
     </main>
