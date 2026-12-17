@@ -12,6 +12,7 @@ type ProjectRow = {
     rowNumber: number;
     instruction: string;
     isDone: boolean;
+    isHeading: boolean;
 };
 
 type ProjectDetail = {
@@ -37,7 +38,7 @@ async function RowTracker({ params }: Props) {
     const project: ProjectDetail = await res.json();
 
     // The first row that isn't ticked is where you are in the pattern
-    const nextRow = project.rows.find((r) => !r.isDone);
+    const nextRow = project.rows.find((r) => !r.isHeading && !r.isDone);
 
     return (
         <article className="mt-4">
@@ -63,17 +64,24 @@ async function RowTracker({ params }: Props) {
             )}
 
             <ul className="mt-6 space-y-2">
-                {project.rows.map((row) => (
-                    <li key={row.rowProgressId}>
-                        <RowCheckbox
-                            rowNumber={row.rowNumber}
-                            instruction={row.instruction}
-                            isDone={row.isDone}
-                            isNext={row.rowProgressId === nextRow?.rowProgressId}
-                            toggleAction={toggleRow.bind(null, project.id, row.rowProgressId)}
-                        />
-                    </li>
-                ))}
+                {project.rows.map((row, i) =>
+                    row.isHeading ? (
+                        // A section title, no checkbox, just a subheading
+                        <li key={`heading-${i}`} className="pt-4">
+                            <h2 className="text-lg font-semibold">{row.instruction}</h2>
+                        </li>
+                    ) : (
+                        <li key={row.rowProgressId}>
+                            <RowCheckbox
+                                rowNumber={row.rowNumber}
+                                instruction={row.instruction}
+                                isDone={row.isDone}
+                                isNext={row.rowProgressId === nextRow?.rowProgressId}
+                                toggleAction={toggleRow.bind(null, project.id, row.rowProgressId)}
+                            />
+                        </li>
+                    )
+                )}
             </ul>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">

@@ -65,12 +65,23 @@ export default function PatternForm({ action, initial, submitLabel, cancelHref }
 
       <div>
         <label htmlFor="rows" className="block">Rows</label>
-        <p id="rows-help" className="text-sm opacity-60">Write one row per line.</p>
-        <textarea id="rows" name="rows" rows={10} required
+        <div id="rows-help" className="space-y-1 text-sm opacity-70">
+          <p>Write one row per line.</p>
+          <p>
+            Start a line with <code>#</code> to make a section, like{" "}
+            <code># Sleeves</code>
+          </p>
+          <p>Row numbers start over in each section.</p>
+          <p>
+            Making a section more than once? Add <code>x2</code> at the end, like{" "}
+            <code># Sleeves x2</code>.
+          </p>
+        </div>
+        <textarea id="rows" name="rows" rows={12} required
           aria-describedby="rows-help"
           defaultValue={initial?.rows}
-          placeholder={"Magic ring, 6 sc (6)\n2 sc in each st (12)\n*1 sc, inc* x6 (18)"}
-          className="w-full rounded border px-2 py-1" />
+          placeholder={"# Head\nMagic ring, 6 sc (6)\n2 sc in each st (12)\n# Arms\nMagic ring, 4 sc (4)\nSc around (4)"}
+          className="mt-1 w-full rounded border px-2 py-1" />
       </div>
 
       {state.errors.length > 0 && (

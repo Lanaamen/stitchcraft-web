@@ -20,6 +20,24 @@ type PatternDetail = {
 
 type Props = { params: Promise<{ id: string }> };
 
+// ---------- SECTIONS ----------
+
+type Section = { title: string | null; rows: PatternRow[] };
+
+// Splits the rows into sections at every "# Heading" row.
+// Rows before the first heading go in a section without a title.
+function toSections(rows: PatternRow[]): Section[] {
+    const sections: Section[] = [{ title: null, rows: [] }];
+    for (const row of rows) {
+        if (row.instruction.trimStart().startsWith("#")) {
+            sections.push({ title: row.instruction.replace(/^\s*#+\s*/, ""), rows: [] });
+        } else {
+            sections[sections.length - 1].rows.push(row);
+        }
+    }
+    return sections.filter((s) => s.title || s.rows.length > 0);
+}
+
 // ---------- PATTERN DETAILS ----------
 
 // The id in the address is only known when someone visits,
@@ -65,15 +83,20 @@ async function PatternDetails({ params }: Props) {
             )}
 
             <h2 className="mt-6 text-lg font-semibold">
-                Rows ({pattern.rows.length})
+                Rows ({pattern.rows.filter((r) => !r.instruction.trimStart().startsWith("#")).length})
             </h2>
 
-            {/* A real <ol> so screen readers say "1 of 12" – not just numbers in text */}
-            <ol className="mt-2 list-decimal space-y-1 pl-6">
-                {pattern.rows.map((row) => (
-                    <li key={row.id}>{row.instruction}</li>
-                ))}
-            </ol>
+            {/* One <ol> per section, so the numbers start over at 1 by themselves */}
+            {toSections(pattern.rows).map((section, i) => (
+                <section key={i} className="mt-4">
+                    {section.title && <h3 className="font-semibold">{section.title}</h3>}
+                    <ol className="mt-1 list-decimal space-y-1 pl-6">
+                        {section.rows.map((row) => (
+                            <li key={row.id}>{row.instruction}</li>
+                        ))}
+                    </ol>
+                </section>
+            ))}
 
             {/* ---------- BUTTONS ---------- */}
             <div className="mt-8 flex flex-wrap gap-3">
