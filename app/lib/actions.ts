@@ -115,6 +115,7 @@ function patternBody(formData: FormData) {
         yarn: formData.get("yarn") || null,
         hookSize: formData.get("hookSize") || null,
         description: formData.get("description") || null,
+        sourceUrl: formData.get("sourceUrl") || null,
         rows: rowsText
             .split("\n")
             .map((r) => r.trim())

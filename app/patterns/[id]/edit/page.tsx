@@ -13,6 +13,7 @@ type PatternDetail = {
   yarn: string | null;
   hookSize: string | null;
   description: string | null;
+  sourceUrl: string | null;
   rows: { id: number; rowNumber: number; instruction: string }[];
 };
 
@@ -39,6 +40,7 @@ async function EditForm({ params }: Props) {
         yarn: pattern.yarn ?? "",
         hookSize: pattern.hookSize ?? "",
         description: pattern.description ?? "",
+        sourceUrl: pattern.sourceUrl ?? "",
         rows: pattern.rows.map((r) => r.instruction).join("\n"), // Back to one per line
       }}
     />

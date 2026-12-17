@@ -15,6 +15,7 @@ type PatternDetail = {
     yarn: string | null;
     hookSize: string | null;
     description: string | null;
+    sourceUrl: string | null;
     rows: PatternRow[];
 };
 
@@ -80,6 +81,21 @@ async function PatternDetails({ params }: Props) {
             {/* whitespace-pre-line keeps the line breaks from the textarea */}
             {pattern.description && (
                 <p className="mt-4 whitespace-pre-line">{pattern.description}</p>
+            )}
+
+            {pattern.sourceUrl && (
+                <p className="mt-4">
+                    <a
+                        href={pattern.sourceUrl}
+                        target="_blank"            // Opens in a new tab, so Stitchcraft stays open
+                        rel="noopener noreferrer"  // The other site can't control this tab
+                        className="font-medium text-[#6b4c9a] underline"
+                    >
+                        See the original pattern
+                        {/* Screen readers are told it opens a new tab */}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
             )}
 
             <h2 className="mt-6 text-lg font-semibold">

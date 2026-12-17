@@ -10,7 +10,8 @@ type PatternValues = {
   yarn: string;
   hookSize: string;
   description: string;
-  rows: string; // All rows as one text, one per line
+  sourceUrl: string;
+  rows: string;
 };
 
 type Props = {
@@ -60,6 +61,15 @@ export default function PatternForm({ action, initial, submitLabel, cancelHref }
         <label htmlFor="description" className="block">Description (optional)</label>
         <textarea id="description" name="description" rows={3}
           defaultValue={initial?.description}
+          className="w-full rounded border px-2 py-1" />
+      </div>
+
+      <div>
+        <label htmlFor="sourceUrl" className="block">Link to the original pattern (optional)</label>
+        {/* type="url" gives the right keyboard on phones and checks the format */}
+        <input id="sourceUrl" name="sourceUrl" type="url"
+          placeholder="https://..."
+          defaultValue={initial?.sourceUrl}
           className="w-full rounded border px-2 py-1" />
       </div>
 
