@@ -136,6 +136,7 @@ export default function HomePage() {
                     <Image src="/images/grimoire-colored.png" alt="" width={109} height={90} />
                     <span className="text-lg font-semibold">My patterns</span>
                     <Suspense fallback={<LoadingText />}>
+                        <PatternCount />
                     </Suspense>
                 </Link>
 

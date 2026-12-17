@@ -73,24 +73,71 @@ export default function PatternForm({ action, initial, submitLabel, cancelHref }
           className="w-full rounded border px-2 py-1" />
       </div>
 
+      <div id="rows-help" className="space-y-2 text-sm">
+        <ul className="list-disc space-y-1 pl-5 opacity-80">
+          <li><strong>One line = one row.</strong> They're numbered for you.</li>
+          <li>
+            <strong>Same row many times?</strong> Write the numbers:{" "}
+            <code>Rows 4-46: sc around</code>
+          </li>
+          <li>
+            <strong>Sections:</strong> Start a line with <code>#</code>, like{" "}
+            <code># Head</code>. Add <code>x2</code> to make it twice:{" "}
+            <code># Arms x2</code>
+          </li>
+        </ul>
+
+        {/* Opens on click, so the form stays short – works with keyboard too */}
+<details className="rounded border border-purple-200 bg-purple-50 p-3">
+  <summary className="cursor-pointer font-medium">Show an example</summary>
+
+  <div className="mt-3 space-y-1 font-mono text-sm">
+    <p><span className="font-bold text-[#6b4c9a]"># Head</span>
+      <span className="ml-2 font-sans opacity-70"><span aria-hidden="true">← </span>a section</span></p>
+    <p>Magic ring, 6 sc (6)</p>
+    <p>2 sc in each (12)</p>
+    <p><span className="font-bold text-[#6b4c9a]">Rows 3-8:</span> sc around (12)
+      <span className="ml-2 font-sans opacity-70"><span aria-hidden="true">← </span>6 rows to tick</span></p>
+    <p><span className="font-bold text-[#6b4c9a]"># Arms x2</span>
+      <span className="ml-2 font-sans opacity-70"><span aria-hidden="true">← </span>made twice</span></p>
+    <p>Magic ring, 4 sc (4)</p>
+  </div>
+
+<div className="mt-4 text-sm">
+  <p className="font-medium">Pasting from a blog or website?</p>
+  <p className="opacity-80">
+    The <strong>first</strong> number after Row/Round is the row number, that number is
+    removed. Everything after it stays.
+  </p>
+
+  <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+    <dt className="opacity-70">You paste:</dt>
+    <dd>
+      <code>
+        <del className="opacity-60">
+          Round 2:<span className="sr-only"> (removed)</span>
+        </del>{" "}
+        <strong>2</strong> dc in each
+      </code>
+    </dd>
+    <dt className="opacity-70">Saved as:</dt>
+    <dd><code><strong>2</strong> dc in each</code></dd>
+  </dl>
+
+  {/* The tricky case: without a colon, the app can't tell what the 2 means */}
+  <p className="mt-3 rounded border border-amber-300 bg-amber-50 p-2">
+    <strong>Tip:</strong> keep the colon. <code>Round 2 dc around</code> is read as
+    row 2, "dc around". If you mean <em>2 dc</em>, write{" "}
+    <code>Round 2: 2 dc around</code>.
+  </p>
+</div>
+</details>
+      </div>
       <div>
-        <label htmlFor="rows" className="block">Rows</label>
-        <div id="rows-help" className="space-y-1 text-sm opacity-70">
-          <p>Write one row per line.</p>
-          <p>
-            Start a line with <code>#</code> to make a section, like{" "}
-            <code># Sleeves</code>
-          </p>
-          <p>Row numbers start over in each section.</p>
-          <p>
-            Making a section more than once? Add <code>x2</code> at the end, like{" "}
-            <code># Sleeves x2</code>.
-          </p>
-        </div>
         <textarea id="rows" name="rows" rows={12} required
           aria-describedby="rows-help"
           defaultValue={initial?.rows}
-          placeholder={"# Head\nMagic ring, 6 sc (6)\n2 sc in each st (12)\n# Arms\nMagic ring, 4 sc (4)\nSc around (4)"}
+          placeholder={"# Head\nMagic ring, 6 sc (6)\nRows 2-8: sc around (6)"}
           className="mt-1 w-full rounded border px-2 py-1" />
       </div>
 
