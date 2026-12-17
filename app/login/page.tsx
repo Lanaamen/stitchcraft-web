@@ -1,62 +1,60 @@
-"use client"; // The page runs in the browser (needed for useActionState)
+"use client";
 
 import { useActionState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { login, type FormState } from "../lib/actions";
 
-// No errors when the page first loads
 const initialState: FormState = { errors: [] };
 
 export default function LoginPage() {
-  // state = errors from the server, formAction = sends the form, pending = true while sending
   const [state, formAction, pending] = useActionState(login, initialState);
 
   return (
-    // The whole page: centers the box horizontally and vertically
-    <main className="flex min-h-screen items-center justify-center p-4">
+    <main className="flex min-h-screen items-center justify-center bg-purple-50 p-4">
+      <div className="w-full max-w-sm rounded-2xl border border-purple-200 bg-white p-6 shadow-sm">
 
-      {/* The box around the form. max-w-sm = max width, border = border line, p-6 = padding */}
-      <div className="w-full max-w-sm rounded border p-6">
+        <div className="mb-2 flex justify-center">
+          <Image
+            src="/images/grimoire-colored.png"
+            alt="A grimooire with a hexagon on the cover"
+            width={90}
+            height={120}
+            loading="eager"
+          />
+        </div>
 
-        {/* Heading. mb-4 = space below, text-xl = size, font-bold = bold */}
-        <h1 className="mb-4 text-xl font-bold">Log in</h1>
+        <h1 className="text-center text-2xl font-bold text-[#000000]">Welcome back</h1>
+        <p className="mb-6 text-center text-sm opacity-70">Log in to continue.</p>
 
-        {/* The form. space-y-4 = space between each field */}
         <form action={formAction} className="space-y-4">
-
-          {/* Email */}
           <div>
-            {/* block = the label gets its own line */}
-            <label htmlFor="email" className="block">Email</label>
-            {/* w-full = full width, border = visible field, px-2 py-1 = space inside */}
-            <input id="email" name="email" type="email" required
-              className="w-full rounded border px-2 py-1" />
+            <label htmlFor="email" className="block text-sm font-medium">Email</label>
+            <input id="email" name="email" type="email" required autoComplete="email"
+              className="mt-1 w-full rounded-lg border border-purple-200 px-3 py-2 focus:outline-2 focus:outline-[#6b4c9a]" />
           </div>
 
-          {/* Password. type="password" hides what you type */}
           <div>
-            <label htmlFor="password" className="block">Password</label>
-            <input id="password" name="password" type="password" required
-              className="w-full rounded border px-2 py-1" />
+            <label htmlFor="password" className="block text-sm font-medium">Password</label>
+            <input id="password" name="password" type="password" required autoComplete="current-password"
+              className="mt-1 w-full rounded-lg border border-purple-200 px-3 py-2 focus:outline-2 focus:outline-[#6b4c9a]" />
           </div>
 
-          {/* Errors, e.g. "Wrong email or password". text-red-600 = red text */}
           {state.errors.length > 0 && (
-            <ul role="alert" className="text-red-600">
+            <ul role="alert" className="text-sm text-red-700">
               {state.errors.map((e) => <li key={e}>{e}</li>)}
             </ul>
           )}
 
-          {/* Submit button. disabled while sending, so you can't click twice */}
           <button type="submit" disabled={pending}
-            className="w-full rounded border px-2 py-1">
+            className="w-full cursor-pointer rounded-lg bg-[#6b4c9a] px-3 py-2.5 font-semibold text-white hover:bg-[#5a3f85] disabled:opacity-50">
             {pending ? "Logging in..." : "Log in"}
           </button>
         </form>
 
-        {/* Link to the register page. mt-4 = space above, text-sm = smaller text */}
-        <p className="mt-4 text-sm">
-          No account yet? <Link href="/register" className="underline">Sign up</Link>
+        <p className="mt-6 text-center text-sm">
+          No account yet?{" "}
+          <Link href="/register" className="font-medium text-[#6b4c9a] underline">Sign up</Link>
         </p>
       </div>
     </main>
