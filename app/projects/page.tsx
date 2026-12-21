@@ -4,6 +4,7 @@ import { apiFetch } from "../lib/api";
 import type { ProjectSummary } from "../lib/types";
 import Image from "next/image";
 import LoadingText from "../ui/loading-text";
+import EmptyState from "../ui/empty-state";
 
 // ---------- ONE CARD ----------
 
@@ -34,9 +35,13 @@ async function ProjectList() {
 
   if (projects.length === 0) {
     return (
-      <p className="mt-4">
-        No projects yet. <Link href="/patterns" className="underline">Pick a pattern</Link> and press Start project.
-      </p>
+      <EmptyState
+        image="/images/yarn-colored.png"
+        title="You have no projects"
+        text="Start a new project to get going."
+        buttonText="Start a project"
+        buttonHref="/patterns"
+      />
     );
   }
 
