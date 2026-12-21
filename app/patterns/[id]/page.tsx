@@ -5,6 +5,7 @@ import { apiFetch } from "../../lib/api";
 import ConfirmDeleteButton from "../../ui/confirm-delete-button";
 import { deletePattern, startProject } from "../../lib/actions";
 import LoadingText from "@/app/ui/loading-text";
+import { categoryLabel } from "../../lib/categories";
 
 type PatternRow = { id: number; rowNumber: number; instruction: string };
 
@@ -12,6 +13,7 @@ type PatternDetail = {
     id: number;
     title: string;
     craft: string;
+    category: string;
     yarn: string | null;
     hookSize: string | null;
     description: string | null;
@@ -62,6 +64,9 @@ async function PatternDetails({ params }: Props) {
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 text-sm">
                 <dt className="opacity-60">Type</dt>
                 <dd>{pattern.craft}</dd>
+
+                <dt className="opacity-60">Category</dt>
+                <dd>{categoryLabel(pattern.category)}</dd>
 
                 {pattern.yarn && (
                     <>

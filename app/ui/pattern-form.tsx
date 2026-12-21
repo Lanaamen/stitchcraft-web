@@ -3,10 +3,12 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import type { FormState } from "../lib/actions";
+import { categories } from "../lib/categories";
 
 type PatternValues = {
   title: string;
   craft: string;
+  category: string;
   yarn: string;
   hookSize: string;
   description: string;
@@ -42,6 +44,18 @@ export default function PatternForm({ action, initial, submitLabel, cancelHref, 
           className="w-full rounded border px-2 py-1">
           <option value="Crochet">Crochet</option>
           <option value="Knit">Knit</option>
+        </select>
+      </div>
+
+      <div>
+        <label htmlFor="category" className="block">Category</label>
+        <select id="category" name="category" defaultValue={initial?.category ?? "Other"}
+          className="w-full rounded border px-2 py-1">
+          {categories.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label}
+            </option>
+          ))}
         </select>
       </div>
 

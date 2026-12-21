@@ -112,6 +112,7 @@ function patternBody(formData: FormData) {
     return {
         title: formData.get("title"),
         craft: formData.get("craft"),
+        category: formData.get("category"),
         yarn: formData.get("yarn") || null,
         hookSize: formData.get("hookSize") || null,
         description: formData.get("description") || null,

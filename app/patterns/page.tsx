@@ -3,20 +3,32 @@ import Link from "next/link";
 import Form from "next/form";
 import Image from "next/image";
 import { apiFetch } from "../lib/api";
+import { categories, categoryLabel } from "../lib/categories";
 import LoadingText from "../ui/loading-text";
 import EmptyState from "../ui/empty-state";
 
-type Pattern = { id: number; title: string; craft: string; yarn: string | null };
+type Pattern = {
+  id: number;
+  title: string;
+  craft: string;
+  category: string;
+  yarn: string | null;
+};
 
-// What's in the address, e.g. /patterns?search=bear&craft=Knit&sort=az
-type Filters = { search?: string; craft?: string; sort?: string };
+// What's in the address, e.g. /patterns?search=bear&craft=Knit&category=Toys&sort=az
+type Filters = { search?: string; craft?: string; category?: string; sort?: string };
 
 type Props = { searchParams: Promise<Filters> };
 
 // Needs the login cookie and the address, which only exist when someone visits,
 // so it waits inside <Suspense> while the rest of the page shows right away
 async function PatternList({ searchParams }: Props) {
-  const { search = "", craft = "all", sort = "newest" } = await searchParams;
+  const {
+    search = "",
+    craft = "all",
+    category = "all",
+    sort = "newest",
+  } = await searchParams;
 
   const res = await apiFetch("/api/patterns");
   const patterns: Pattern[] = await res.json();
@@ -43,11 +55,12 @@ async function PatternList({ searchParams }: Props) {
 
   const shown = patterns.filter((p) => {
     const rightType = craft === "all" || p.craft === craft;
+    const rightCategory = category === "all" || p.category === category;
     const matches =
       term === "" ||
       p.title.toLowerCase().includes(term) ||
       (p.yarn ?? "").toLowerCase().includes(term);
-    return rightType && matches;
+    return rightType && rightCategory && matches;
   });
 
   // ---------- SORT ----------
@@ -56,10 +69,17 @@ async function PatternList({ searchParams }: Props) {
     if (sort === "az") return a.title.localeCompare(b.title, "sv");
     if (sort === "za") return b.title.localeCompare(a.title, "sv");
     if (sort === "oldest") return a.id - b.id;
+    if (sort === "category") {
+      // Category first, then title inside each category
+      return (
+        categoryLabel(a.category).localeCompare(categoryLabel(b.category), "sv") ||
+        a.title.localeCompare(b.title, "sv")
+      );
+    }
     return b.id - a.id; // newest first
   });
 
-  const isFiltered = term !== "" || craft !== "all";
+  const isFiltered = term !== "" || craft !== "all" || category !== "all";
 
   return (
     <>
@@ -72,11 +92,7 @@ async function PatternList({ searchParams }: Props) {
 
       {/* ---------- SEARCH FORM ---------- */}
       {/* A GET form puts the choices in the address, no JavaScript needed */}
-      <Form
-        action="/patterns"
-        role="search"
-        className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end"
-      >
+      <Form action="/patterns" role="search" className="mt-4 space-y-3">
         <div>
           <label htmlFor="search" className="block text-sm">Search patterns</label>
           <input
@@ -89,31 +105,45 @@ async function PatternList({ searchParams }: Props) {
           />
         </div>
 
-        <div>
-          <label htmlFor="craft" className="block text-sm">Type</label>
-          <select id="craft" name="craft" defaultValue={craft} className="w-full rounded border px-2 py-1">
-            <option value="all">All</option>
-            <option value="Crochet">Crochet</option>
-            <option value="Knit">Knit</option>
-          </select>
-        </div>
+        {/* Three dropdowns side by side on bigger screens, stacked on phones */}
+        <div className="grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
+          <div>
+            <label htmlFor="craft" className="block text-sm">Type</label>
+            <select id="craft" name="craft" defaultValue={craft} className="w-full rounded border px-2 py-1">
+              <option value="all">All</option>
+              <option value="Crochet">Crochet</option>
+              <option value="Knit">Knit</option>
+            </select>
+          </div>
 
-        <div>
-          <label htmlFor="sort" className="block text-sm">Sort by</label>
-          <select id="sort" name="sort" defaultValue={sort} className="w-full rounded border px-2 py-1">
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-            <option value="az">Title A–Z</option>
-            <option value="za">Title Z–A</option>
-          </select>
-        </div>
+          <div>
+            <label htmlFor="category" className="block text-sm">Category</label>
+            <select id="category" name="category" defaultValue={category} className="w-full rounded border px-2 py-1">
+              <option value="all">All</option>
+              {categories.map((c) => (
+                <option key={c.value} value={c.value}>{c.label}</option>
+              ))}
+            </select>
+          </div>
 
-        <button
-          type="submit"
-          className="cursor-pointer rounded bg-[#6b4c9a] px-4 py-1.5 text-white hover:bg-[#5a3f85]"
-        >
-          Search
-        </button>
+          <div>
+            <label htmlFor="sort" className="block text-sm">Sort by</label>
+            <select id="sort" name="sort" defaultValue={sort} className="w-full rounded border px-2 py-1">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="az">Title A–Z</option>
+              <option value="za">Title Z–A</option>
+              <option value="category">Category</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            className="cursor-pointer rounded bg-[#6b4c9a] px-4 py-1.5 text-white hover:bg-[#5a3f85]"
+          >
+            Search
+          </button>
+        </div>
       </Form>
 
       {/* ---------- RESULT ---------- */}
@@ -138,8 +168,9 @@ async function PatternList({ searchParams }: Props) {
                 <Image src="/images/yarn-colored.png" alt="" width={48} height={42} />
                 <div>
                   <p className="font-semibold">{p.title}</p>
+                  {/* e.g. "Crochet · Toys · Cotton 8/4" */}
                   <p className="text-sm opacity-60">
-                    {p.craft}{p.yarn && ` · ${p.yarn}`}
+                    {p.craft} · {categoryLabel(p.category)}{p.yarn && ` · ${p.yarn}`}
                   </p>
                 </div>
               </Link>

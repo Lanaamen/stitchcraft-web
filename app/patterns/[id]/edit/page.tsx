@@ -10,6 +10,7 @@ type PatternDetail = {
   id: number;
   title: string;
   craft: string;
+  category: string;
   yarn: string | null;
   hookSize: string | null;
   description: string | null;
@@ -39,6 +40,7 @@ async function EditForm({ params }: Props) {
       initial={{
         title: pattern.title,
         craft: pattern.craft,
+        category: pattern.category,
         yarn: pattern.yarn ?? "",
         hookSize: pattern.hookSize ?? "",
         description: pattern.description ?? "",
