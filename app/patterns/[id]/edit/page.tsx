@@ -14,6 +14,7 @@ type PatternDetail = {
   hookSize: string | null;
   description: string | null;
   sourceUrl: string | null;
+  hasProjects: boolean; // True if a project uses this pattern
   rows: { id: number; rowNumber: number; instruction: string }[];
 };
 
@@ -34,6 +35,7 @@ async function EditForm({ params }: Props) {
       action={action}
       submitLabel="Save changes"
       cancelHref={`/patterns/${pattern.id}`}
+      rowsLocked={pattern.hasProjects} // Hides the rows field if a project exists
       initial={{
         title: pattern.title,
         craft: pattern.craft,
