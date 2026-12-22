@@ -2,23 +2,21 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { apiFetch } from "../lib/api";
-import { getUserName } from "../lib/session";
 import type { ProjectSummary } from "../lib/types";
+import { categoryIcon } from "../lib/categories";
 import LoadingText from "../ui/loading-text";
-
-// The logged-in home page. It grows with the app.
 
 // ---------- GREETING ----------
 async function Greeting() {
-  return (
-    <div className="flex items-center gap-5">
-      <Image src="/images/witch-colored.png" alt="" width={110} height={114} loading="eager" />
-      <div>
-        <h1 className="text-3xl font-bold">Greetings fellow yarn sorcerer!</h1>
-        <p className="mt-1 text-lg opacity-70">Get your wand ready and flip through your grimoire...</p>
-      </div>
-    </div>
-  );
+    return (
+        <div className="flex items-center gap-5">
+            <Image src="/images/witch-colored.png" alt="" width={110} height={114} loading="eager" />
+            <div>
+                <h1 className="text-3xl font-bold">Greetings fellow yarn sorcerer!</h1>
+                <p className="mt-1 text-lg opacity-70">Get your wand ready and flip through your grimoire...</p>
+            </div>
+        </div>
+    );
 }
 
 // ---------- CONTINUE WHERE YOU LEFT OFF ----------
@@ -31,16 +29,35 @@ async function ContinueProject() {
     // is the project you were working on most recently
     const latest = projects.find((p) => !p.isFinished);
 
+    // No project yet: the pink yarn ball and a hint
     if (!latest) {
         return (
-            <p className="text-sm opacity-70">
-                No project in progress. Open a pattern and press Start project.
-            </p>
+            <div className="flex items-center gap-6">
+                <Image
+                    src="/images/yarn-colored.png"
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="h-16 w-16 shrink-0 object-contain"
+                />
+                <p className="text-sm opacity-70">
+                    No project in progress. Open a pattern and press Start project.
+                </p>
+            </div>
         );
     }
 
     return (
         <div className="flex flex-wrap items-center gap-6">
+            {/* The drawing for this project's category, so you see what it is at once */}
+            <Image
+                src={categoryIcon(latest.category)}
+                alt=""
+                width={64}
+                height={64}
+                className="h-16 w-16 shrink-0 object-contain"
+            />
+
             <div className="min-w-0 flex-1">
                 <p className="text-xl font-semibold">{latest.patternTitle}</p>
                 <p className="mb-2 text-sm opacity-70">
@@ -50,7 +67,7 @@ async function ContinueProject() {
                     value={latest.doneRows}
                     max={latest.totalRows}
                     aria-label={`${latest.patternTitle} progress`}
-                    className="h-2 w-full accent-purple-700"
+                    className="h-2 w-full accent-[#6b4c9a]"
                 />
             </div>
 
@@ -100,23 +117,14 @@ export default function HomePage() {
                 <Greeting />
             </Suspense>
 
-            {/* The yarn sits beside the text, so the box isn't just words */}
-            <section className="flex items-center gap-6 rounded-2xl border border-purple-200 bg-purple-50 p-6">
-                <Image
-                    src="/images/yarn-colored.png"
-                    alt=""
-                    width={96}
-                    height={85}
-                    className="hidden sm:block" // Hidden on small phones to save room
-                />
-                <div className="min-w-0 flex-1">
-                    <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide opacity-70">
-                        Continue where you left off
-                    </h2>
-                    <Suspense fallback={<LoadingText />}>
-                        <ContinueProject />
-                    </Suspense>
-                </div>
+            {/* The picture is inside ContinueProject, since only it knows which project it is */}
+            <section className="rounded-2xl border border-purple-200 bg-purple-50 p-6">
+                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide opacity-70">
+                    Continue where you left off
+                </h2>
+                <Suspense fallback={<LoadingText />}>
+                    <ContinueProject />
+                </Suspense>
             </section>
 
             <div className="grid gap-5 sm:grid-cols-3">

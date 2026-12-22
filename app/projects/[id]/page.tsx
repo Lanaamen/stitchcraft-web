@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { apiFetch } from "../../lib/api";
 import { deleteProject } from "../../lib/actions";
 import { getUserName } from "../../lib/session";
+import { categoryIcon } from "../../lib/categories";
 import ConfirmDeleteButton from "../../ui/confirm-delete-button";
 import RowList from "../../ui/row-list";
 import LoadingText from "../../ui/loading-text";
@@ -21,6 +22,7 @@ type ProjectDetail = {
     id: number;
     patternId: number;
     patternTitle: string;
+    category: string;
     isFinished: boolean;
     doneRows: number;
     totalRows: number;
@@ -46,10 +48,21 @@ async function RowTracker({ params }: Props) {
 
     return (
         <article className="mt-4">
-            <h1 className="text-2xl font-bold">{project.patternTitle}</h1>
+            {/* ---------- TITLE ---------- */}
+            {/* Same drawing as on the pattern, so you know which project it is at a glance */}
+            <div className="flex items-center gap-4">
+                <Image
+                    src={categoryIcon(project.category)}
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="h-16 w-16 object-contain"
+                />
+                <h1 className="text-2xl font-bold">{project.patternTitle}</h1>
+            </div>
 
             {/* Progress as text AND as a bar, the bar alone says nothing to a screen reader */}
-            <div className="mt-2">
+            <div className="mt-4">
                 <p>
                     {project.doneRows} of {project.totalRows} rows done
                 </p>
@@ -57,7 +70,7 @@ async function RowTracker({ params }: Props) {
                     value={project.doneRows}
                     max={project.totalRows}
                     aria-label="Project progress"
-                    className="mt-1 h-3 w-full accent-purple-600"
+                    className="mt-1 h-3 w-full accent-[#6b4c9a]"
                 />
             </div>
 
@@ -83,7 +96,7 @@ async function RowTracker({ params }: Props) {
                 </div>
             )}
 
-            {/* Shows the rows not done yet + the last 5 ticked, with a button for the rest */}
+            {/* Shows the rows not done yet + the last few ticked, with buttons for the rest */}
             <RowList
                 projectId={project.id}
                 rows={project.rows}

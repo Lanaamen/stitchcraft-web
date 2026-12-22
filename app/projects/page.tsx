@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { apiFetch } from "../lib/api";
 import type { ProjectSummary } from "../lib/types";
-import Image from "next/image";
+import { categoryIcon } from "../lib/categories";
 import LoadingText from "../ui/loading-text";
 import EmptyState from "../ui/empty-state";
 
@@ -13,9 +14,16 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
     <li>
       <Link
         href={`/projects/${project.id}`}
-        className="flex items-center gap-4 rounded border p-3 hover:bg-purple-50"
+        className="flex items-center gap-4 rounded border bg-white p-3 hover:bg-[#6b4c9a]/10"
       >
-        <Image src="/images/yarn-colored.png" alt="A pink yarn ball" width={48} height={42} />
+        {/* The drawing for the pattern's category. alt="" since the title says what it is */}
+        <Image
+          src={categoryIcon(project.category)}
+          alt=""
+          width={48}
+          height={48}
+          className="h-12 w-12 object-contain"
+        />
         <div>
           <p className="font-semibold">{project.patternTitle}</p>
           <p className="text-sm opacity-60">
