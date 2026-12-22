@@ -48,35 +48,39 @@ async function ContinueProject() {
     }
 
     return (
-        <div className="flex flex-wrap items-center gap-6">
+        // Phone: icon + Continue centered on top, then title, then progress.
+        // From sm and up: icon, text and button on one row like before
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-4 sm:flex-nowrap sm:gap-6">
             {/* The drawing for this project's category, so you see what it is at once */}
             <Image
                 src={categoryIcon(latest.category)}
                 alt=""
                 width={64}
                 height={64}
-                className="h-16 w-16 shrink-0 object-contain"
+                className="order-1 h-16 w-16 shrink-0 object-contain"
             />
 
-            <div className="min-w-0 flex-1">
+            {/* On phones it sits next to the icon, on bigger screens it moves to the end */}
+            <Link
+                href={`/projects/${latest.id}`}
+                className="order-2 rounded-lg bg-[#6b4c9a] px-5 py-3 font-semibold text-white hover:bg-[#5a3f85] sm:order-3"
+            >
+                Continue
+            </Link>
+
+            {/* Full width on phones so it drops to its own rows, in the middle on bigger screens */}
+            <div className="order-3 w-full min-w-0 space-y-2 sm:order-2 sm:w-auto sm:flex-1">
                 <p className="text-xl font-semibold">{latest.patternTitle}</p>
-                <p className="mb-2 text-sm opacity-70">
+                <p className="text-sm opacity-70">
                     {latest.doneRows} of {latest.totalRows} rows done
                 </p>
                 <progress
                     value={latest.doneRows}
                     max={latest.totalRows}
                     aria-label={`${latest.patternTitle} progress`}
-                    className="h-2 w-full accent-[#6b4c9a]"
+                    className="block h-2 w-full accent-[#6b4c9a]"
                 />
             </div>
-
-            <Link
-                href={`/projects/${latest.id}`}
-                className="rounded-lg bg-[#6b4c9a] px-5 py-3 font-semibold text-white hover:bg-[#5a3f85]"
-            >
-                Continue
-            </Link>
         </div>
     );
 }
