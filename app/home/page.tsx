@@ -48,8 +48,8 @@ async function ContinueProject() {
     }
 
     return (
-        // Phone: icon + Continue centered on top, then title, then progress.
-        // From sm and up: icon, text and button on one row like before
+        // Phone: icon + Continue on top, then title, then progress, all from the left.
+        // From sm and up: icon, text and button on one row
         <div className="flex flex-wrap items-center gap-x-4 gap-y-4 sm:flex-nowrap sm:gap-6">
             {/* The drawing for this project's category, so you see what it is at once */}
             <Image
@@ -60,7 +60,7 @@ async function ContinueProject() {
                 className="order-1 h-16 w-16 shrink-0 object-contain"
             />
 
-            {/* On phones it sits next to the icon, on bigger screens it moves to the end */}
+            {/* Next to the icon on phones, moves to the end on bigger screens */}
             <Link
                 href={`/projects/${latest.id}`}
                 className="order-2 rounded-lg bg-[#6b4c9a] px-5 py-3 font-semibold text-white hover:bg-[#5a3f85] sm:order-3"
