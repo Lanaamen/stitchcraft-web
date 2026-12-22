@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import type { FormState } from "../lib/actions";
 import { categories } from "../lib/categories";
+import Image from "next/image";
 
 type PatternValues = {
   title: string;
@@ -47,17 +48,35 @@ export default function PatternForm({ action, initial, submitLabel, cancelHref, 
         </select>
       </div>
 
-      <div>
-        <label htmlFor="category" className="block">Category</label>
-        <select id="category" name="category" defaultValue={initial?.category ?? "Other"}
-          className="w-full rounded border px-2 py-1">
-          {categories.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label}
-            </option>
+      {/* ---------- CATEGORY ---------- */}
+      {/* Real radio buttons, hidden but still there, so keyboard and screen readers work.
+    The picture and the text are the label you click */}
+      <fieldset>
+        <legend className="mb-1">Category (required)</legend>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {categories.map((c, i) => (
+            <label
+              key={c.value}
+              className="flex cursor-pointer items-center gap-3 rounded border border-[#6b4c9a]/30 bg-white p-2 hover:bg-[#6b4c9a]/5 has-[:checked]:border-[#6b4c9a] has-[:checked]:bg-[#6b4c9a]/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#6b4c9a]"
+            >
+              <input
+                type="radio"
+                name="category"
+                value={c.value}
+                defaultChecked={initial?.category === c.value}
+                // required on one radio makes the whole group required
+                required={i === 0}
+                className="sr-only"
+              />
+              <Image src={c.icon} alt="" width={48} height={48} className="h-12 w-12 object-contain" />
+              <span>
+                <span className="block font-medium">{c.label}</span>
+                <span className="block text-xs opacity-70">{c.hint}</span>
+              </span>
+            </label>
           ))}
-        </select>
-      </div>
+        </div>
+      </fieldset>
 
       <div>
         <label htmlFor="yarn" className="block">Yarn (optional)</label>

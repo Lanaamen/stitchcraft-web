@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { apiFetch } from "../lib/api";
-import { categoryLabel } from "../lib/categories";
+import { categoryLabel, categoryIcon } from "../lib/categories";
 import LoadingText from "../ui/loading-text";
 import EmptyState from "../ui/empty-state";
 import PatternSearch from "../ui/pattern-search";
@@ -104,7 +104,7 @@ async function PatternList({ searchParams }: Props) {
                 href={`/patterns/${p.id}`}
                 className="flex items-center gap-4 rounded border bg-white p-3 hover:bg-[#6b4c9a]/10"
               >
-                <Image src="/images/yarn-colored.png" alt="" width={48} height={42} />
+                <Image src={categoryIcon(p.category)} alt="" width={48} height={42} />
                 <div>
                   <p className="font-semibold">{p.title}</p>
                   {/* e.g. "Crochet · Toys · Cotton 8/4" */}

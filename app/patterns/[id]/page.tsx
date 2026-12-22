@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { apiFetch } from "../../lib/api";
 import ConfirmDeleteButton from "../../ui/confirm-delete-button";
 import { deletePattern, startProject } from "../../lib/actions";
+import { categoryLabel, categoryIcon } from "../../lib/categories";
 import LoadingText from "@/app/ui/loading-text";
-import { categoryLabel } from "../../lib/categories";
 
 type PatternRow = { id: number; rowNumber: number; instruction: string };
 
@@ -58,10 +59,21 @@ async function PatternDetails({ params }: Props) {
 
     return (
         <article className="mt-4">
-            <h1 className="text-2xl font-bold">{pattern.title}</h1>
+            {/* ---------- TITLE ---------- */}
+            {/* My drawing for the category next to the title. alt="" because the category is written below */}
+            <div className="flex items-center gap-4">
+                <Image
+                    src={categoryIcon(pattern.category)}
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="h-16 w-16 object-contain"
+                />
+                <h1 className="text-2xl font-bold">{pattern.title}</h1>
+            </div>
 
             {/* Only show the info that was filled in */}
-            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 text-sm">
+            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 text-sm">
                 <dt className="opacity-60">Type</dt>
                 <dd>{pattern.craft}</dd>
 
@@ -121,10 +133,13 @@ async function PatternDetails({ params }: Props) {
 
             {/* ---------- BUTTONS ---------- */}
             <div className="mt-8 flex flex-wrap gap-3">
-                {/* Button for starting a project */}
+                {/* Button for starting a project, purple because it's the main thing to do here */}
                 {/* A form, so it works even before JavaScript has loaded */}
                 <form action={startProject.bind(null, pattern.id)}>
-                    <button type="submit" className="rounded border px-4 py-2 font-semibold">
+                    <button
+                        type="submit"
+                        className="cursor-pointer rounded bg-[#6b4c9a] px-4 py-2 font-semibold text-white hover:bg-[#5a3f85]"
+                    >
                         Start project
                     </button>
                 </form>
