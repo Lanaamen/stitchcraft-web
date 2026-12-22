@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Moon, ChevronDown } from "lucide-react";
 import { logout } from "../lib/actions";
+import Link from "next/link";
 
 // ---------- USER MENU ----------
 // Click your name to open a small menu with Log out.
@@ -58,6 +59,14 @@ export default function UserMenu({ name }: { name: string }) {
           id="user-menu"
           className="absolute right-0 z-10 mt-1 w-36 rounded border border-[#6b4c9a]/30 bg-white p-1 shadow-md"
         >
+          <Link
+            href="/profile"
+            onClick={() => setOpen(false)} // Closes the menu when you go there
+            className="block rounded px-3 py-2 text-sm hover:bg-[#6b4c9a]/10"
+          >
+            Profile
+          </Link>
+
           <form action={logout}>
             <button
               type="submit"

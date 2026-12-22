@@ -4,19 +4,29 @@ import Image from "next/image";
 import { apiFetch } from "../lib/api";
 import type { ProjectSummary } from "../lib/types";
 import { categoryIcon } from "../lib/categories";
+import { getCompanion } from "../lib/companions";
 import LoadingText from "../ui/loading-text";
 
 // ---------- GREETING ----------
-// Phone: the witch on her own row, everything centered. From sm and up: side by side, left aligned
+// Shows the companion you picked on your profile. Reads a cookie, so it sits in <Suspense>
 async function Greeting() {
+    const companion = await getCompanion();
+
     return (
         <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:gap-5 sm:text-left">
-            <Image src="/images/witch-colored.png" alt="" width={150} height={114} loading="eager" />
+            <Image
+                src={companion.image}
+                alt=""
+                width={companion.width}
+                height={companion.height}
+                loading="eager"
+                className="h-[150px] w-auto object-contain"
+            />
             <div>
                 <h1 className="text-3xl font-bold">
                     Greetings fellow <span className="whitespace-nowrap">yarn sorcerer!</span>
                 </h1>
-                <p className="mt-1 text-lg opacity-70">Get your wand ready & <span className="whitespace-nowrap">flip through your grimoire...</span></p>
+                <p className="mt-1 text-lg opacity-70">Get your wand ready and flip through your grimoire...</p>
             </div>
         </div>
     );

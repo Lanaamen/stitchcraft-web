@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 // Pages you must be logged in to see
-const protectedPaths = ["/home", "/patterns", "/projects"];
+const protectedPaths = ["/home", "/patterns", "/projects", "/profile"];
 
 // Pages that make no sense when you're already logged in
 const loggedOutOnlyPaths = ["/", "/login", "/register"];

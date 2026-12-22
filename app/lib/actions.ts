@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { apiFetch } from "./api";
+import { companions } from "./companions";
 
 export type FormState = {
     errors: string[];
@@ -219,4 +220,27 @@ export async function deleteProject(id: number) {
     revalidatePath("/projects");
     revalidatePath("/home");
     redirect("/projects");
+}
+
+// ---------- COMPANION ----------
+
+export type CompanionState = { saved: boolean };
+
+// Saves which character greets you on Home. Kept for a year in this browser
+export async function chooseCompanion(
+    _prev: CompanionState,
+    formData: FormData
+): Promise<CompanionState> {
+    const id = String(formData.get("companion") ?? "");
+
+    // Only ids from the list, so nothing strange ends up in the cookie
+    if (!companions.some((c) => c.id === id)) return { saved: false };
+
+    const store = await cookies();
+    store.set("companion", id, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+
+    revalidatePath("/home");
+    revalidatePath("/profile");
+
+    return { saved: true };
 }
