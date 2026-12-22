@@ -106,9 +106,12 @@ async function ProjectCount() {
 
 // ---------- PAGE ----------
 
-// The same look for all three cards: picture on top, then title and a short line
+// Phone: picture left, text right. From sm and up: picture on top, text under
 const cardClass =
-    "flex flex-col items-start gap-2 rounded-2xl border border-purple-200 bg-purple-50 p-5 hover:bg-white";
+    "flex items-center gap-4 rounded-2xl border border-purple-200 bg-purple-50 p-4 hover:bg-white sm:flex-col sm:items-start sm:gap-2 sm:p-5";
+
+// Small pictures on phones, full size from sm and up
+const cardImageClass = "h-14 w-14 shrink-0 object-contain sm:h-[90px] sm:w-auto";
 
 export default function HomePage() {
     return (
@@ -127,27 +130,33 @@ export default function HomePage() {
                 </Suspense>
             </section>
 
-            <div className="grid gap-5 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-3 sm:gap-5">
                 <Link href="/patterns" className={cardClass}>
-                    <Image src="/images/grimoire-colored.png" alt="" width={109} height={90} />
-                    <span className="text-lg font-semibold">My patterns</span>
-                    <Suspense fallback={<LoadingText />}>
-                        <PatternCount />
-                    </Suspense>
+                    <Image src="/images/grimoire-colored.png" alt="" width={109} height={90} className={cardImageClass} />
+                    <div>
+                        <span className="block text-lg font-semibold">My patterns</span>
+                        <Suspense fallback={<LoadingText />}>
+                            <PatternCount />
+                        </Suspense>
+                    </div>
                 </Link>
 
                 <Link href="/projects" className={cardClass}>
-                    <Image src="/images/yarn-knit-colored.png" alt="" width={39} height={90} />
-                    <span className="text-lg font-semibold">My projects</span>
-                    <Suspense fallback={<LoadingText />}>
-                        <ProjectCount />
-                    </Suspense>
+                    <Image src="/images/yarn-knit-colored.png" alt="" width={39} height={90} className={cardImageClass} />
+                    <div>
+                        <span className="block text-lg font-semibold">My projects</span>
+                        <Suspense fallback={<LoadingText />}>
+                            <ProjectCount />
+                        </Suspense>
+                    </div>
                 </Link>
 
                 <Link href="/patterns/new" className={cardClass}>
-                    <Image src="/images/kettle-colored.png" alt="" width={68} height={90} />
-                    <span className="text-lg font-semibold">New pattern</span>
-                    <span className="text-sm opacity-70">Add one to your grimoire</span>
+                    <Image src="/images/kettle-colored.png" alt="" width={68} height={90} className={cardImageClass} />
+                    <div>
+                        <span className="block text-lg font-semibold">New pattern</span>
+                        <span className="text-sm opacity-70">Add one to your grimoire</span>
+                    </div>
                 </Link>
             </div>
         </main>
