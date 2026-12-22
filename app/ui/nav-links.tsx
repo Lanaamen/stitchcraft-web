@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logout } from "../lib/actions"
 import { Moon } from "lucide-react";;
+import UserMenu from "./user-menu";
 
 // Add new menu items here, the menu wraps onto a new row on small screens
 const links = [
@@ -38,8 +39,8 @@ export default function NavLinks({ name }: Props) {
             // aria-current tells screen readers which page you're on
             aria-current={active ? "page" : undefined}
             className={`border-b-4 px-4 py-2 ${active
-                ? "border-purple-700 font-semibold text-purple-900"
-                : "border-transparent hover:border-purple-200"
+              ? "border-purple-700 font-semibold text-purple-900"
+              : "border-transparent hover:border-purple-200"
               }`}
           >
             {link.label}
@@ -48,23 +49,7 @@ export default function NavLinks({ name }: Props) {
       })}
 
       {/* Who's logged in, just the name and an icon */}
-      {name && (
-        <span className="ml-2 flex items-center gap-1 px-2 py-2 text-sm opacity-70">
-          <Moon aria-hidden="true" size={16} />
-          {/* Screen readers hear "Signed in as "username"" */}
-          <span className="sr-only">Signed in as </span>
-          <span className="font-semibold">{name}</span>
-        </span>
-      )}
-
-      <form action={logout}>
-        <button
-          type="submit"
-          className="cursor-pointer border-b-4 border-transparent px-4 py-2 hover:border-purple-200"
-        >
-          Log out
-        </button>
-      </form>
+      {name && <UserMenu name={name} />}
     </nav>
   );
 }
