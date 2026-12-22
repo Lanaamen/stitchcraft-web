@@ -24,9 +24,10 @@ export default function PatternSearch({ search, craft, category, sort }: Props) 
   return (
     <>
       {/* ---------- TOP ROW ---------- */}
-      {/* Three columns: heading left, search button in the middle, New pattern right */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-        <h1 className="text-2xl font-bold">My patterns</h1>
+      {/* Phone: heading on its own row, then Search & filter left and New pattern right.
+          From sm and up: heading, search button in the middle and New pattern, all on one row */}
+      <div className="flex flex-wrap items-center gap-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-2">
+        <h1 className="w-full text-2xl font-bold sm:w-auto">My patterns</h1>
 
         <button
           type="button"
@@ -40,9 +41,10 @@ export default function PatternSearch({ search, craft, category, sort }: Props) 
           Search & filter
         </button>
 
+        {/* ml-auto pushes it to the right on phones, justify-self-end does it in the grid */}
         <Link
           href="/patterns/new"
-          className="justify-self-end rounded bg-[#6b4c9a] px-4 py-2 text-white hover:bg-[#5a3f85]"
+          className="ml-auto rounded bg-[#6b4c9a] px-4 py-2 text-white hover:bg-[#5a3f85] sm:ml-0 sm:justify-self-end"
         >
           New pattern
         </Link>
