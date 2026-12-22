@@ -71,7 +71,7 @@ export async function login(
     formData: FormData
 ): Promise<FormState> {
     const body = {
-        email: formData.get("email"),
+        userNameOrEmail: formData.get("userNameOrEmail"),
         password: formData.get("password"),
     };
 

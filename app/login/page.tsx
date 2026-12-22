@@ -29,8 +29,8 @@ export default function LoginPage() {
 
         <form action={formAction} className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium">Email</label>
-            <input id="email" name="email" type="email" required autoComplete="email"
+            <label htmlFor="userNameOrEmail" className="block text-sm font-medium">Email or Username</label>
+            <input id="userNameOrEmail" name="userNameOrEmail" type="text" required autoComplete="email"
               className="mt-1 w-full rounded-lg border border-purple-200 px-3 py-2 focus:outline-2 focus:outline-[#6b4c9a]" />
           </div>
 
