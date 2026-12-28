@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { apiFetch } from "../../../lib/api";
+import { apiFetch, readJson } from "../../../lib/api";
 import { updatePattern } from "../../../lib/actions";
 import PatternForm from "../../../ui/pattern-form";
 
@@ -26,7 +26,7 @@ async function EditForm({ params }: Props) {
   const res = await apiFetch(`/api/patterns/${id}`);
   if (res.status === 404) notFound();
 
-  const pattern: PatternDetail = await res.json();
+  const pattern: PatternDetail = await readJson(res);
 
   // .bind locks in the id, so the form only has to send the fields
   const action = updatePattern.bind(null, pattern.id);

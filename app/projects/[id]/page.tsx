@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { apiFetch } from "../../lib/api";
+import { apiFetch, readJson } from "../../lib/api";
 import { deleteProject } from "../../lib/actions";
 import { getUserName } from "../../lib/session";
 import { categoryIcon } from "../../lib/categories";
@@ -39,7 +39,7 @@ async function RowTracker({ params }: Props) {
     const res = await apiFetch(`/api/projects/${id}`);
     if (res.status === 404) notFound();
 
-    const project: ProjectDetail = await res.json();
+    const project: ProjectDetail = await readJson(res);
 
     // The first row that isn't ticked is where you are in the pattern
     const nextRow = project.rows.find((r) => !r.isHeading && !r.isDone);

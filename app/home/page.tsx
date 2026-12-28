@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { apiFetch } from "../lib/api";
+import { apiFetch, readJson } from "../lib/api";
 import type { ProjectSummary } from "../lib/types";
 import { categoryIcon } from "../lib/categories";
 import { getCompanion } from "../lib/companions";
@@ -36,7 +36,7 @@ async function Greeting() {
 
 async function ContinueProject() {
     const res = await apiFetch("/api/projects");
-    const projects: ProjectSummary[] = await res.json();
+    const projects: ProjectSummary[] = await readJson(res);
 
     // The API sorts by last opened, so the first unfinished one
     // is the project you were working on most recently
@@ -102,7 +102,7 @@ async function ContinueProject() {
 
 async function PatternCount() {
     const res = await apiFetch("/api/patterns");
-    const patterns: unknown[] = await res.json();
+    const patterns: unknown[] = await readJson(res);
     return (
         <span className="text-sm opacity-70">
             {patterns.length === 0 ? "No patterns yet" : `${patterns.length} saved`}
@@ -112,7 +112,7 @@ async function PatternCount() {
 
 async function ProjectCount() {
     const res = await apiFetch("/api/projects");
-    const projects: ProjectSummary[] = await res.json();
+    const projects: ProjectSummary[] = await readJson(res);
     const inProgress = projects.filter((p) => !p.isFinished).length;
     return (
         <span className="text-sm opacity-70">

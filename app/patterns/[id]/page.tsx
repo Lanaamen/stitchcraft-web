@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { apiFetch } from "../../lib/api";
+import { apiFetch, readJson } from "../../lib/api";
 import ConfirmDeleteButton from "../../ui/confirm-delete-button";
 import { deletePattern, startProject } from "../../lib/actions";
 import { categoryLabel, categoryIcon } from "../../lib/categories";
@@ -55,7 +55,7 @@ async function PatternDetails({ params }: Props) {
     // someone else's, so nobody can guess their way into other people's patterns
     if (res.status === 404) notFound();
 
-    const pattern: PatternDetail = await res.json();
+    const pattern: PatternDetail = await readJson(res);
 
     return (
         <article className="mt-4">

@@ -40,3 +40,20 @@ export async function apiFetch(path: string, options: ApiOptions = {}) {
 
   return res;
 }
+
+// ---------- READING THE ANSWER ----------
+
+// Use instead of res.json(). If Render is asleep it can send back an HTML page,
+// and then res.json() crashes. This shows a friendly message instead.
+export async function readJson<T = any>(res: Response): Promise<T> {
+  const text = await res.text();
+
+  // Empty answer, e.g. 204 No Content
+  if (!text) return null as T;
+
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    throw new Error("The server is still waking up. Try again in a minute.");
+  }
+}

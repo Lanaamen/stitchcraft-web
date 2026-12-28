@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { apiFetch } from "../lib/api";
+import { apiFetch, readJson } from "../lib/api";
 import type { ProjectSummary } from "../lib/types";
 import { categoryIcon } from "../lib/categories";
 import LoadingText from "../ui/loading-text";
@@ -39,7 +39,7 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
 
 async function ProjectList() {
   const res = await apiFetch("/api/projects");
-  const projects: ProjectSummary[] = await res.json();
+  const projects: ProjectSummary[] = await readJson(res);
 
   if (projects.length === 0) {
     return (
