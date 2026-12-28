@@ -112,7 +112,7 @@ async function PatternCount() {
 
 async function ProjectCount() {
     const res = await apiFetch("/api/projects");
-    const projects: ProjectSummary[] = await readJson(res);
+    const projects: ProjectSummary[] = await res.json();
     const inProgress = projects.filter((p) => !p.isFinished).length;
     return (
         <span className="text-sm opacity-70">
