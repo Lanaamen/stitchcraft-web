@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { apiFetch } from "./api";
+import { apiFetch, readJson } from "./api";
 import { companions } from "./companions";
 
 export type FormState = {
@@ -11,6 +11,9 @@ export type FormState = {
 };
 
 // ---------- HELPERS ----------
+
+// Shown in the form when Render answers with an HTML page instead of JSON
+const WAKING_UP = "The server is still waking up. Try again in a minute.";
 
 // The token lives in an httpOnly cookie so JavaScript in the browser can't
 // read it. Safer than localStorage.
@@ -31,6 +34,16 @@ function getErrors(data: { errors?: unknown; error?: string }): string[] {
     if (data.error) return [data.error];
     if (Array.isArray(data.errors)) return data.errors;
     return Object.values(data.errors ?? {}).flat() as string[];
+}
+
+// Like readJson, but for forms: gives null instead of crashing,
+// so the form can show WAKING_UP instead of an error page
+async function readFormJson(res: Response) {
+    try {
+        return await readJson(res);
+    } catch {
+        return null;
+    }
 }
 
 // ---------- REGISTER ----------
@@ -57,7 +70,8 @@ export async function register(
         return { errors: ["Could not reach the server. Try again."] };
     }
 
-    const data = await res.json();
+    const data = await readFormJson(res);
+    if (!data) return { errors: [WAKING_UP] };
     if (!res.ok) return { errors: getErrors(data) };
 
     // Log the user in right away
@@ -87,7 +101,8 @@ export async function login(
         return { errors: ["Could not reach the server. Try again."] };
     }
 
-    const data = await res.json();
+    const data = await readFormJson(res);
+    if (!data) return { errors: [WAKING_UP] };
     if (!res.ok) return { errors: getErrors(data) };
 
     await saveToken(data.token, data.expiresAt);
@@ -135,7 +150,9 @@ export async function createPattern(
         method: "POST",
         body: patternBody(formData),
     });
-    const data = await res.json();
+
+    const data = await readFormJson(res);
+    if (!data) return { errors: [WAKING_UP] };
     if (!res.ok) return { errors: getErrors(data) };
 
     revalidatePath("/patterns");
@@ -154,7 +171,10 @@ export async function updatePattern(
     });
 
     // 204 has no body, so only read JSON when something went wrong
-    if (!res.ok) return { errors: getErrors(await res.json()) };
+    if (!res.ok) {
+        const data = await readFormJson(res);
+        return { errors: data ? getErrors(data) : [WAKING_UP] };
+    }
 
     revalidatePath("/patterns");
     revalidatePath(`/patterns/${id}`);
@@ -186,7 +206,8 @@ export async function startProject(patternId: number) {
         throw new Error("Could not start the project. Try again.");
     }
 
-    const data = await res.json();
+    // Not a form, so if this crashes the error page shows up
+    const data = await readJson(res);
     redirect(`/projects/${data.id}`); // Straight to the row tracker
 }
 
