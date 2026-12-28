@@ -24,8 +24,36 @@ const KEEP_DONE = 3;
 // recent = the last few finished rows, all = every row, none = no finished rows at all
 type Mode = "recent" | "all" | "none";
 
+// ---------- ROW ORDER ----------
+
+// Rows in a section have to be done in order, but sections are free,
+// so you can start on the arms even if the head isn't finished.
+// A section = the rows between two headings.
+// Locked means: can't tick it yet (the row before isn't done)
+// or can't untick it (the row after is already done)
+function findLockedRows(rows: ProjectRow[]) {
+  const locked = new Set<number>();
+
+  rows.forEach((row, i) => {
+    if (row.isHeading) return;
+
+    const before = rows[i - 1];
+    const after = rows[i + 1];
+
+    if (!row.isDone && before && !before.isHeading && !before.isDone) {
+      locked.add(i);
+    }
+    if (row.isDone && after && !after.isHeading && after.isDone) {
+      locked.add(i);
+    }
+  });
+
+  return locked;
+}
+
 export default function RowList({ projectId, rows, nextRowId }: Props) {
   const [mode, setMode] = useState<Mode>("recent");
+  const locked = findLockedRows(rows);
 
   // Positions of all finished rows, in pattern order
   const doneIndexes = rows
@@ -68,7 +96,7 @@ export default function RowList({ projectId, rows, nextRowId }: Props) {
               className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${
                 mode === option.value
                   ? "border-[#6b4c9a] bg-[#6b4c9a] text-white"
-                  : "border-purple-200 hover:bg-purple-50"
+                  : "border-[#6b4c9a]/30 hover:bg-[#6b4c9a]/10"
               }`}
             >
               {option.label}
@@ -105,6 +133,7 @@ export default function RowList({ projectId, rows, nextRowId }: Props) {
                 instruction={row.instruction}
                 isDone={row.isDone}
                 isNext={row.rowProgressId === nextRowId}
+                isLocked={locked.has(i)}
                 toggleAction={toggleRow.bind(null, projectId, row.rowProgressId)}
               />
             </li>
