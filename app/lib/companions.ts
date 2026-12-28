@@ -1,8 +1,7 @@
 import { cookies } from "next/headers";
 
 // ---------- COMPANIONS ----------
-// The characters that can say hi on Home. Add a new drawing here and it shows up everywhere.
-
+// The characters that can say hi on Home.
 export const companions = [
   {
     id: "yarn-witch",
@@ -12,12 +11,19 @@ export const companions = [
     height: 150,
   },
   {
-    id: "startled-witch",
-    name: "The startled witch",
-    image: "/images/witch-notfound.png",
-    width: 145,
+    id: "frog",
+    name: "The happy frog",
+    image: "/images/companion-frog.png",
+    width: 122,
     height: 150,
   },
+  {
+    id: "ghost",
+    name: "The little ghost",
+    image: "/images/companion-ghost.png",
+    width: 111,
+    height: 150,
+  }
 ];
 
 export type Companion = (typeof companions)[number];
